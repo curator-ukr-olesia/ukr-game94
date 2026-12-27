@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Будова слова і словотвір: тренажер НМТ</title>
+<meta name="description" content="Інтерактивний тренажер для підготовки до НМТ з української мови: теорія, лайфхаки, вправи й тести з поясненнями до кожного варіанта.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--p:#9929e2;--dk:#7a1cba;--deep:#3a1058;--lav:#f7ecfe;--lav2:#ead0fa;--line:#d3b0ea;--ink:#1c0b28;--mute:#64507a;--ok:#17794a;--okb:#e4f6ea;--bad:#c42640;--badb:#fdeaec;--sun:#ffc93c;--h:Montserrat,"Open Sans",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Open Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}h3{font-size:clamp(18px,2vw,21px);font-weight:700}
+p{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}a{color:var(--dk)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--deep)}
+.in{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:10px;border:2px solid var(--p);background:var(--p);color:#fff;font-weight:700;text-decoration:none;line-height:1.2}
+.btn:hover{background:var(--dk);border-color:var(--dk)}.btn.gh{background:#fff;color:var(--dk)}.btn.gh:hover{background:var(--lav)}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+main>section{padding-block:clamp(28px,4vw,56px) clamp(48px,6vw,80px)}
+.lead{font-size:17px;color:var(--mute);max-width:64ch;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* меню: угорі на ноутбуці й планшеті, внизу на телефоні */
+#top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+#top .in{display:flex;align-items:center;gap:20px;min-height:64px}
+#top .logo{font:800 18px/1.1 var(--h);color:#fff;text-decoration:none;white-space:nowrap}
+#nav{display:flex;gap:4px;margin-left:auto}
+#nav a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;color:#ecd8fa;text-decoration:none;font-weight:600;font-size:15px;position:relative}
+#nav a:hover{background:#ffffff1a}#nav a[aria-current=page]{background:#fff;color:var(--deep)}
+#nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:none}
+#nav i{font-style:normal;background:var(--sun);color:var(--deep);border-radius:99px;font-size:13px;font-weight:700;line-height:20px;min-width:20px;text-align:center;padding:0 5px}
+@media (max-width:760px){
+ #top{position:static}#top .in{min-height:54px}
+ #nav{position:fixed;inset:auto 0 0 0;z-index:30;margin:0;background:var(--deep);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));gap:2px}
+ #nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;padding:4px 2px;font-size:13px;min-height:54px}#nav svg{display:block}
+ #nav i{position:absolute;top:2px;left:calc(50% + 6px)}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}html{scroll-padding:16px 0 80px}
+}
+
+/* морфемні позначки */
+.w{display:inline-flex;align-items:baseline;font-weight:700;white-space:nowrap;vertical-align:bottom;padding-top:.55em}
+.w span{position:relative;padding:0 .05em}
+.w svg{position:absolute;left:0;right:0;top:-.42em;width:100%;height:.5em;fill:none;stroke:var(--p);stroke-width:2.4;overflow:visible}
+.w svg *{vector-effect:non-scaling-stroke}
+.w .z{border:2px solid var(--p);padding:0 .14em;margin-left:.1em;line-height:1.15;border-radius:2px}
+.w .z.nul{min-width:.75em;color:transparent}
+</style>
+</head>
+<body>
+<header id="top"><div class="in"><a class="logo" href="#start">Будова слова</a>
+<nav id="nav" aria-label="Розділи">
+<a href="#theory"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 21h16"/></svg>Теорія</a>
+<a href="#hacks"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V16h7v-2.100A6 6 0 0 0 12 3z"/></svg>Лайфхаки</a>
+<a href="#train"><svg viewBox="0 0 24 24"><path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/></svg>Вправи</a>
+<a href="#test"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l3 3M11 8l-3 3M14 9.500h3M8 15h3v3H8zM14 16.500h3"/></svg>Тести</a>
+<a href="#mistakes"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4"/></svg>Помилки<i id="mc" hidden></i></a>
+</nav></div></header>
+<main>
+
+<style>
+#start{padding:0}
+.hero{background:var(--deep);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;line-height:1.05}.hero p{color:#ecd8fa;margin:16px 0 24px;font-size:17px;max-width:48ch}
+.hero .row a.gh{background:none;color:#fff;border-color:#ffffff88}.hero .row a.gh:hover{background:#ffffff1f}
+/* бланк */
+.blank{background:#fff;color:var(--ink);border-radius:6px;padding:clamp(18px,2.6vw,30px);position:relative}
+.blank::before,.blank::after{content:"";position:absolute;bottom:14px;width:14px;height:14px;background:#111}.blank::before{left:14px}.blank::after{right:14px}
+.blank .hd{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+#hw{display:flex;justify-content:center;align-items:baseline;padding:clamp(48px,7vw,78px) 0 14px;font:800 clamp(26px,4.5vw,50px)/1.1 var(--h)}
+#hw button{position:relative;border:0;background:none;padding:4px 3px;font-weight:inherit;min-height:44px;border-radius:4px}#hw button:hover,#hw .on{background:var(--sun)}
+#hw svg{position:absolute;left:0;top:-.62em;width:100%;height:.6em;fill:none;stroke:var(--p);stroke-width:4;overflow:visible}#hw svg *{vector-effect:non-scaling-stroke}
+#hw .z{border:4px solid var(--p);margin-left:5px;padding:0 6px}#hw .nul{min-width:32px;color:transparent}
+#hx{min-height:78px;text-align:center;padding:10px 6px 0;font-size:16px}#hx b{display:block;font-size:18px;color:var(--dk)}
+.blank .row{justify-content:center;margin:6px 0 24px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:2px solid var(--line)}
+.map a{padding:26px 22px;text-decoration:none;color:var(--ink);border-right:2px solid var(--line);display:block}.map a:last-child{border:0}.map a:hover{background:var(--lav)}
+.map b{display:block;font:800 clamp(30px,4vw,44px)/1 var(--h);color:var(--p);margin-bottom:8px}.map span{display:block;color:var(--mute);font-size:15px;margin-top:4px}
+.map strong{font-size:18px}
+.prg{padding-block:clamp(28px,4vw,52px)}
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;margin-top:20px}
+.bars button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;text-align:left;border:0;background:none;padding:10px 0;min-height:52px;width:100%}.bars button:hover span:first-child{color:var(--dk);text-decoration:underline}
+.bars u{grid-column:1/-1;height:12px;background:var(--lav2);border-radius:3px;overflow:hidden;display:block}.bars u i{display:block;height:100%;background:var(--p)}.bars .g u i{background:var(--ok)}
+.bars em{font-style:normal;font-weight:700}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}.map a:nth-child(2){border-right:0}.map a:nth-child(-n+2){border-bottom:2px solid var(--line)}}
+@media (max-width:600px){.bars{grid-template-columns:1fr}.map a{padding:18px 14px}.hero .btn{flex:1 1 100%}}
+</style>
+<section id="start">
+ <div class="hero"><div class="in">
+  <div><h1>Будова слова і словотвір</h1><p>Повтори правила, відпрацюй пастки й розв’яжи тести у форматі НМТ. До кожного завдання та варіанта відповіді є пояснення.</p>
+  <div class="row"><button class="btn" data-sim style="background:var(--sun);border-color:var(--sun);color:var(--deep)">Пройти міні-НМТ</button><a class="btn gh" href="#theory">Почати з теорії</a></div></div>
+  <div class="blank"><div class="hd"><span>Розбери слово</span><span id="hn"></span></div><div id="hw"></div><div id="hx" aria-live="polite"></div><div class="row"><button class="btn gh" id="hb">Інше слово</button></div></div>
+ </div></div>
+ <div class="map" id="map"></div>
+ <div class="prg in"><h2>Твоя готовність за темами</h2><p class="lead">Частка тестових завдань, які ти востаннє розв’язав або розв’язала правильно. Натисни тему, щоб тренувати саме її.</p><div class="bars" id="bars"></div></div>
+</section>
+
+<style>
+#theory .g{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+#toc{position:sticky;top:84px;display:grid;gap:2px}
+#toc button{text-align:left;border:0;background:none;padding:10px 14px;min-height:44px;border-radius:8px;font-weight:600;font-size:15px;line-height:1.3}#toc button:hover{background:var(--lav)}#toc .on{background:var(--p)!important;color:#fff}
+.th{display:grid;gap:22px;padding-bottom:44px;margin-bottom:44px;border-bottom:2px solid var(--line);scroll-margin-top:84px}.th:last-child{border:0;margin:0;padding:0}
+.th p,.th li{max-width:72ch}.th ul{margin:0;padding-left:22px}.th li+li{margin-top:6px}.th>p i,.th li i,td i,.nt i{color:var(--dk);font-weight:600;font-style:normal}
+table{border-collapse:collapse;width:100%}th{background:var(--deep);color:#fff;text-align:left;font-weight:700;padding:10px 14px}td{border-bottom:1px solid var(--line);padding:12px 14px;vertical-align:top}td:first-child{font-weight:700}
+.nt{background:#fff3cd;border-radius:8px;padding:16px 20px;max-width:none!important}.nt b{display:block;margin-bottom:2px}
+.f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.f>div{background:var(--lav);border-radius:8px;padding:18px}.f b{font:800 clamp(18px,2vw,23px)/1.25 var(--h);display:block;margin-bottom:8px}.f b u{text-decoration:none;color:var(--p)}
+.sg{display:flex;flex-wrap:wrap;gap:20px 40px;font-size:26px;padding:6px 0}
+.sg small{display:block;font-size:14px;color:var(--mute);margin-top:4px;font-weight:400}
+.ex{display:flex;flex-wrap:wrap;gap:8px}.ex span{background:var(--lav);border-radius:6px;padding:5px 11px;font-weight:600}
+@media (max-width:900px){#theory .g{grid-template-columns:minmax(0,1fr);margin-top:18px}#toc{top:64px;z-index:5;display:flex;overflow-x:auto;background:#fff;margin-inline:calc(-1*max(4vw,16px));padding:8px max(4vw,16px);border-bottom:2px solid var(--line);scrollbar-width:none}#toc button{flex:none;white-space:nowrap}.th{scroll-margin-top:150px}}
+@media (max-width:760px){#toc{top:0}.th{scroll-margin-top:76px}}
+@media (max-width:640px){.f{grid-template-columns:1fr}
+ .st thead{display:none}.st tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.st td{display:block;border:0;padding:2px 0}.st td:first-child{font-size:18px;color:var(--dk)}}
+</style>
+<section id="theory" hidden><div class="in"><h2>Теорія без зайвого</h2><p class="lead">Правила з конспектів, звірені з «Українським правописом» 2026 року: у дужках указано параграфи.</p>
+<div class="g"><nav id="toc" aria-label="Теми теорії"></nav><div id="ths">
+
+<article class="th" id="th-b" data-t="b" data-n="Будова слова"><h3>Будова слова й закінчення</h3>
+<div class="sg"><div><span class="w" data-w="пере:п"></span><small>префікс</small></div><div><span class="w" data-w="хід:к"></span><small>корінь</small></div><div><span class="w" data-w="н:с"></span><small>суфікс</small></div><div><span class="w" data-w="ий:з"></span><small>закінчення</small></div><div><span class="w" data-w="пере:п хід:к н:с ий:з"></span><small>разом</small></div></div>
+<ul><li><b>Закінчення</b> — змінна частина. Показує рід, число, відмінок, особу. Буває звуковим (<i>хлібом</i>) і нульовим (<i>хліб</i>, бо є <i>хліба</i>).</li><li><b>Основа</b> — слово без закінчення. Виражає лексичне значення.</li><li><b>Корінь</b> — спільна частина споріднених слів.</li><li><b>Префікс</b> стоїть перед коренем, <b>суфікс</b> — після нього.</li><li><b>Постфікс</b> стоїть у самому кінці: <i>-ся (-сь), -небудь</i>: <i>сміятися, хто-небудь</i>.</li><li><b>Інтерфікс</b> — сполучний голосний <i>о, е, є</i>: <i>родовід, землемір, життєлюб</i>.</li></ul>
+<h3>Хто не має закінчення взагалі</h3><p>Не плутай «немає закінчення» і «нульове закінчення». Нульове є лише в слів, які змінюються.</p>
+<table class="st"><thead><tr><th>Незмінні слова</th><th>Приклади</th></tr></thead><tbody>
+<tr><td>Запозичені іменники</td><td>поні, авокадо, метро, кашне, журі</td></tr><tr><td>Інфінітиви</td><td>читати, сміятися, сказати</td></tr><tr><td>Прислівники</td><td>влітку, по-нашому, щовечора, запанібрата</td></tr><tr><td>Дієприслівники</td><td>співаючи, сказавши</td></tr><tr><td>Форми на -но, -то</td><td>сказано, вишито, змито</td></tr><tr><td>Жіночі прізвища на -ко та приголосний</td><td>Коваленко, Яремчук: немає Ольги Бондаренко, але Олега Бондаренка</td></tr><tr><td>Його, її; півтора, півтори, півтораста</td><td>його книжка, півтора місяця</td></tr><tr><td>Службові слова, вигуки</td><td>щоб, наче, агов</td></tr></tbody></table></article>
+
+<article class="th" id="th-r" data-t="r" data-n="Спільнокореневі"><h3>Спільнокореневі слова</h3>
+<div class="f"><div><b>Форми слова</b>Те саме слово, інше закінчення: ліс, лісові, лісами.</div><div><b>Спільнокореневі</b>Різні слова, інші префікси й суфікси: ліс, лісовик, лісовий.</div><div><b>Самозванці</b>Звучать схоже, значення різне: гора, горе, горіти.</div></div>
+<p>Звуки в корені можуть чергуватися, і корінь від цього не стає іншим: <i>рука — ручка — рушник</i>, <i>гнати — жену</i>, <i>роса — зрошення</i>.</p>
+<table><thead><tr><th>Корінь</th><th>Споріднені</th><th>Пастка</th></tr></thead><tbody>
+<tr><td>око</td><td>очі, заочний</td><td>оцінка, околиця</td></tr><tr><td>зір</td><td>неозорий, зиркати</td><td>зоріти</td></tr><tr><td>крити</td><td>покрівля, відкриття</td><td>скривити</td></tr><tr><td>водити</td><td>водій, водійський</td><td>водень</td></tr><tr><td>радити</td><td>порада, порадник</td><td>радість, радист</td></tr><tr><td>пекти</td><td>випічка, пекарня</td><td>печеніг</td></tr></tbody></table></article>
+
+<article class="th" id="th-z" data-t="z" data-n="Значення афіксів"><h3>Що означають префікси та суфікси</h3><p>Типове завдання: афікс має однакове значення в усіх словах, ОКРІМ одного. Ось значення, які трапляються найчастіше.</p>
+<table class="st"><thead><tr><th>Афікс</th><th>Значення та приклади</th></tr></thead><tbody>
+<tr><td>-ик</td><td>фах: <i>історик, лірик</i>; зменшеність: <i>котик, столик</i></td></tr><tr><td>-ець</td><td>особа: <i>промовець, борець</i>; зменшеність: <i>камінець, прапорець</i>; слід: <i>синець</i></td></tr><tr><td>-ок</td><td>зменшеність: <i>лужок, грибок</i>; предмет: <i>жовток</i></td></tr><tr><td>-ник</td><td>особа: <i>керівник</i>; предмет: <i>довідник</i></td></tr><tr><td>-ер</td><td>особа: <i>дизайнер, байкер</i>; пристрій: <i>блендер, міксер</i></td></tr><tr><td>-ун</td><td>особа: <i>бігун, мовчун</i>; механізм: <i>двигун</i></td></tr><tr><td>-ень</td><td>особа: <i>учень, велетень</i>; місяць: <i>червень</i></td></tr><tr><td>-ищ-</td><td>місце: <i>родовище, сховище</i>; збільшеність: <i>вовчище</i></td></tr><tr><td>-ин-</td><td>одиничність: <i>стеблина, соломина</i>; рельєф: <i>височина</i></td></tr><tr><td>-ств-</td><td>збірність: <i>студентство, людство</i>; почуття: <i>презирство</i></td></tr><tr><td>-інн-(я)</td><td>дія: <i>носіння, гасіння</i>; збірність: <i>коріння</i></td></tr><tr><td>від-</td><td>віддалення: <i>відбігти</i>; завершення: <i>відгриміти</i>; компенсація: <i>відробити</i></td></tr><tr><td>при-</td><td>наближення: <i>прийти</i>; приєднання: <i>приклеїти</i>; неповнота: <i>присісти</i>; результат: <i>приспати</i></td></tr></tbody></table></article>
+
+<article class="th" id="th-s" data-t="s" data-n="Способи творення"><h3>Способи словотворення</h3><p><b>Твірне</b> слово — те, від якого утворили нове. <b>Похідне</b> — те, що утворилося: <i>воля → вільний → звільнити → звільнення</i>.</p>
+<table class="st"><thead><tr><th>Спосіб</th><th>Що відбувається</th><th>Приклад</th></tr></thead><tbody>
+<tr><td>Префіксальний</td><td>додаємо лише префікс</td><td>високий → <i>за</i>високий</td></tr><tr><td>Суфіксальний</td><td>додаємо лише суфікс</td><td>вітер → вітер<i>ець</i></td></tr><tr><td>Префіксально-суфіксальний</td><td>додаємо обидва одночасно</td><td>межа → <i>без</i>меж<i>н</i>ий</td></tr><tr><td>Безафіксний</td><td>відкидаємо суфікс і закінчення</td><td>переходити → перехід</td></tr><tr><td>Складання слів або основ</td><td>поєднуємо слова, основи чи їхні частини</td><td>зорепад, медсестра, спецкор</td></tr><tr><td>Абревіація</td><td>беремо перші букви або звуки</td><td>ЄС, НМТ</td></tr><tr><td>Перехід в іншу частину мови</td><td>форма та сама, питання інше</td><td>минуле життя → історичне <i>минуле</i></td></tr></tbody></table>
+<h3>Сполучні о, е, є (§ 35)</h3><div class="f"><div><b><u>о</u></b>після твердого приголосного: теплохід, чорнозем, дощомір, тисячолітній</div><div><b><u>е</u></b>після м’якого: землемір, працездатний, зорепад, овочесховище</div><div><b><u>є</u></b>після й та подовженого м’якого: боєздатність, життєлюб</div></div></article>
+
+<article class="th" id="th-f" data-t="f" data-n="Фемінітиви й мешканці"><h3>Фемінітиви (§ 32)</h3>
+<table class="st"><thead><tr><th>Суфікс</th><th>Коли</th><th>Приклади</th></tr></thead><tbody>
+<tr><td>-к-(а)</td><td>найуживаніший, з різними основами</td><td>автор — авторка, дизайнер — дизайнерка, студент — студентка</td></tr><tr><td>-иц-(я)</td><td>насамперед основи на -ник і -ень</td><td>учасник — учасниця, учень — учениця; також виконавець — виконавиця, науковець — науковиця</td></tr><tr><td>-ин-(я)</td><td>основи на -ець і приголосний</td><td>плавець — плавчиня, продавець — продавчиня, майстер — майстриня, філолог — філологиня</td></tr><tr><td>-ес-(а)</td><td>рідко</td><td>поет — поетеса, патрон — патронеса</td></tr></tbody></table>
+<p class="nt"><b>Чого уникати на НМТ</b>Слів із -ш- та -их-: <i>директорша, лікариха</i>. Вони розмовні або означають дружину. Також перевіряй, чи не змінилося значення: <i>пілотка</i> — головний убір, <i>друкарка</i> — жінка, яка друкує на машинці.</p>
+<h3>Назви мешканців міст</h3><p>Окремого правила в наведених параграфах правопису немає, тому форми перевіряємо за словником. Пишемо їх з малої літери. Найчастіші моделі:</p>
+<table class="st"><thead><tr><th>Модель</th><th>Він — вона — вони</th></tr></thead><tbody>
+<tr><td>-ець</td><td>Полтава: полтавець — полтавка — полтавці. Так само херсонець, чернігівець, ужгородець, криворіжець, запоріжець</td></tr><tr><td>-анин (ц, цьк, к // ч)</td><td>Вінниця: вінничанин — вінничанка — вінничани. Так само донеччанин, лучанин, чернівчанин, прилучанин, гадячанин</td></tr><tr><td>-янин</td><td>Львів: львів’янин — львів’янка — львів’яни. Так само харків’янин, киянин, дніпрянин, рівнянин, житомирянин</td></tr><tr><td>-ит</td><td>Одеса: одесит — одеситка — одесити</td></tr><tr><td>Запам’ятай</td><td>Черкаси — черкащанин, Суми — сумчанин, Запоріжжя — запоріжець (запорожець — козак)</td></tr></tbody></table></article>
+
+<article class="th" id="th-p" data-t="p" data-n="Префікси"><h3>Правопис префіксів (§ 31)</h3>
+<div class="f"><div><b><u>с-</u></b>перед к, п, т, ф, х: сказати, спекти, стовкти, сфотографувати, схилити</div><div><b><u>з-</u></b>перед рештою приголосних: звести, зшити, зчепити, зцідити</div><div><b><u>зі-</u></b>перед збігом приголосних: зіпсувати, зіставити, зім’яти, зів’ялий</div></div>
+<p>Перед сполученням, яке легко вимовити, <i>зі-</i> не потрібен: <i>скласти, скріпити, здрібніти</i>.</p>
+<table class="st"><thead><tr><th>Префікс</th><th>Коли</th><th>Приклади</th></tr></thead><tbody>
+<tr><td>пре-</td><td>можна замінити на «дуже»</td><td>пречесний, премудрий, прешвидко</td></tr><tr><td>пре-</td><td>старослов’янські слова</td><td>престол, преподобний, презирство, презирливий, преосвященний, превелебний</td></tr><tr><td>при-</td><td>наближення, приєднання, неповна дія чи ознака</td><td>прибігти, прибудувати, присолити, пристаркуватий</td></tr><tr><td>при-</td><td>утворене від «при + місце»</td><td>пригірок, прибережний, приморський</td></tr><tr><td>прі-</td><td>лише три слова</td><td>прізвище, прізвисько, прірва</td></tr></tbody></table>
+<p class="nt"><b>Роз- і без- не змінюються ніколи</b>Префіксів рос- і бес- в українській немає: <i>розповісти, розклад, безпечний, безкорисливий</i>. Перед збігом приголосних буває <i>розі-</i>: <i>розігнути, розібрати</i>.</p></article>
+
+<article class="th" id="th-u" data-t="u" data-n="Суфікси"><h3>Зміни приголосних (§ 19)</h3>
+<div class="f"><div><b>г, ж, з + ськ = <u>зьк</u></b>Прага — празький, Париж — паризький. Так само убогий — убозтво</div><div><b>к, ч, ц + ськ = <u>цьк</u></b>Кременчук — кременчуцький, Бахмач — бахмацький. Так само козак — козацтво</div><div><b>х, ш, с + ськ = <u>ськ</u></b>чех — чеський, Сиваш — сиваський. Так само товариш — товариство</div></div>
+<p>Інші приголосні зберігаємо: <i>брат — братський, люди — людський, студент — студентство, агент — агентство</i>.</p>
+<p><b>Винятки, де приголосний лишається:</b></p><div class="ex" id="exc"></div>
+<h3>Назви країв на -щина і -ччина (§ 22)</h3><div class="f"><div><b>-ськ- → <u>щ</u></b>одеський — Одещина, черкаський — Черкащина</div><div><b>-цьк- → <u>чч</u></b>вінницький — Вінниччина, турецький — Туреччина</div><div><b>Виняток</b>галицький — Галичина, з однією ч</div></div>
+<h3>Суфікси -ов-, -ев-, -єв- (§ 33)</h3>
+<table class="st"><thead><tr><th>Суфікс</th><th>Коли</th><th>Приклади</th></tr></thead><tbody>
+<tr><td>-ов-</td><td>після твердого приголосного</td><td>план — плановий, гроза — грозовий, палац — палацовий</td></tr><tr><td>-ов-</td><td>після м’якого й шиплячого, якщо наголос на закінченні</td><td>куля — кульови́й, річ — речови́й, плащ — плащови́й</td></tr><tr><td>-ев-</td><td>після м’якого й шиплячого, якщо наголос на основі</td><td>травень — травне́вий, груша — груше́вий</td></tr><tr><td>-єв-</td><td>після й та подовженого м’якого</td><td>алюміній — алюмі́нієвий, мить — миттє́вий, насіння — насіннє́вий</td></tr></tbody></table>
+<p>Присвійні прикметники: тверда група має <i>-ов-</i> (<i>майстрова гітара</i>), м’яка й мішана — <i>-ев- / -єв-</i> (<i>кобзареве слово, Андрієва книжка</i>).</p></article>
+</div></div></div></section>
+
+<style>
+#hk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:28px}
+#hk>article{grid-column:span 4;background:var(--lav);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+#hk>.xl{grid-column:span 8;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}#hk .xl svg{width:100%;height:auto;display:block}
+#hk>article:last-child{grid-column:1/-1}#hk .y{background:var(--sun)}#hk .d{margin-top:auto;font-weight:700;border-top:2px solid #3a105833;padding-top:10px}
+@media (max-width:960px){#hk>article{grid-column:span 6}#hk>.xl{grid-column:1/-1}}
+@media (max-width:640px){#hk>article{grid-column:1/-1}#hk>.xl{grid-template-columns:1fr}}
+</style>
+<section id="hacks" hidden><div class="in"><h2>Лайфхаки для швидкої відповіді</h2><p class="lead">Короткі прийоми, які економлять час на тесті. Унизу кожного — приклад у дії.</p><div id="hk">
+<article class="xl"><div><h3>Кафе «ПТаХ»</h3><p style="margin:10px 0">Приголосні з назви — к, ф, п, т, х. Лише перед ними пишемо с-. Усім іншим гостям подають з-.</p><p><b>сКазати, сФотографувати, сПекти, сТерти, сХопити</b></p></div>
+<svg viewBox="0 0 400 270" role="img" aria-label="Вивіска кафе «Птах» із пташкою"><rect width="400" height="270" rx="10" fill="#5b1f86"/><rect y="226" width="400" height="44" fill="#2a0a42"/><rect x="60" y="92" width="280" height="140" fill="#f7ecfe"/><rect x="60" y="92" width="280" height="140" fill="#ead0fa" clip-path="inset(0 0 0 62%)"/><path d="M44 92h312l-22-34H66z" fill="#ffc93c"/><path d="M96 92l12-34h26l-6 34zM160 92l5-34h26v34zM222 92l-3-34h26l8 34zM286 92l-10-34h27l15 34z" fill="#fff"/><path d="M44 92h312v8q-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0-13 14-26 0z" fill="#e0a51b"/><rect x="82" y="18" width="236" height="46" rx="6" fill="#2a0a42"/><text x="200" y="50" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="25" fill="#ffc93c">Кафе «ПТаХ»</text><rect x="86" y="126" width="92" height="66" fill="#3a1058"/><rect x="92" y="132" width="80" height="54" fill="#ffe7a6"/><path d="M132 132v54" stroke="#3a1058" stroke-width="4"/><rect x="212" y="124" width="58" height="108" fill="#7a1cba"/><rect x="220" y="134" width="42" height="42" fill="#ffe7a6"/><circle cx="260" cy="192" r="4" fill="#ffc93c"/><g><path d="M300 226v-12M314 226v-12" stroke="#e0a51b" stroke-width="4"/><path d="M276 190c0-22 16-36 34-36 20 0 32 14 32 32 0 20-16 32-34 32s-32-10-32-28z" fill="#fff"/><path d="M284 196c10 10 28 10 36-4 2 16-8 26-20 25-9-1-16-9-16-21z" fill="#c98bf0"/><circle cx="322" cy="172" r="4" fill="#1c0b28"/><path d="M340 174l18 5-17 7z" fill="#ffc93c"/><path d="M278 186l-22-8 6 20z" fill="#c98bf0"/></g></svg></article>
+<article class="y"><h3>Тест на «дуже»</h3><p>Підстав «дуже» замість префікса. Вийшло — пиши пре-. Не вийшло — швидше за все при-.</p><p class="d">премудрий = дуже мудрий; прибігти ≠ дуже бігти</p></article>
+<article><h3>Три слова на все прі-</h3><p>Людина на <b>прізвище</b> Ткач, на <b>прізвисько</b> Орел, стоїть над <b>прірвою</b>. Інших слів із прі- шукати не треба.</p><p class="d">Є рядок із прізвище — перевіряй його першим</p></article>
+<article><h3>Цибулька</h3><p>Знімай по одному шару. Слова без префікса і слова без суфікса окремо немає? Тоді спосіб префіксально-суфіксальний.</p><p class="d">«безмежа» немає, «межний» немає → безмежний</p></article>
+<article><h3>Наголос — перемикач</h3><p>Після шиплячого й м’якого вимов слово вголос. Наголос у кінці — о, наголос у середині — е.</p><p class="d">плащови́й, але груше́вий</p></article>
+<article><h3>Прикметник підкаже край</h3><p>Не вгадуй між щ і чч. Утвори прикметник: почув -ськ- — пиши щ, почув -цьк- — пиши чч.</p><p class="d">луганський → Луганщина, донецький → Донеччина</p></article>
+<article class="y"><h3>Жива чи нежива назва</h3><p>В «однаковому значенні суфікса» спершу познач: хто це чи що це. Один «чужий» майже завжди видно одразу.</p><p class="d">бігун, стрибун — хто? двигун — що?</p></article>
+<article><h3>Поясни через родича</h3><p>Спробуй пояснити слово за допомогою кореня. Якщо фраза звучить дивно, перед тобою самозванець.</p><p class="d">водень — «той, що водить»? Ні, від «вода»</p></article>
+<article><h3>Спочатку викресли незмінні</h3><p>Питають про закінчення — шукай прислівник, дієприслівник, форму на -но, -то. Це одразу відкидає пів рядків.</p><p class="d">взимку, вивідавши, змито — закінчення немає</p></article>
+<article><h3>Подвійний агент</h3><p>Утворив фемінітив — уяви його. Якщо побачив річ, а не людину, суфікс не підійшов.</p><p class="d">пілотка — це головний убір</p></article>
+<article><h3>Чоловіча форма веде жіночу</h3><p>Спершу назви мешканця, потім мешканку. З -анин буде -анка, з -ець буде -ка.</p><p class="d">харків’янин → харків’янка, а не «харківчанка»</p></article>
+<article><h3>Рос- і бес- — червоний прапорець</h3><p>Таких префіксів немає. Побачив їх — помилку вже знайдено.</p><p class="d">розклад, безкорисливий, розщеплений</p></article>
+</div></div></section>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:18px 20px;align-items:start}.list button:hover{border-color:var(--p);background:var(--lav)}
+.list b{font:700 18px/1.25 var(--h)}.list span{color:var(--mute);grid-column:1}.list em{font-style:normal;font-weight:700;color:var(--dk);grid-row:1;grid-column:2;white-space:nowrap}
+.list .big{grid-column:1/-1;background:var(--deep);border-color:var(--deep);color:#fff;padding:24px}.list .big span,.list .big em{color:#ecd8fa}.list .big:hover{background:#4d1874}.list .big b{font-size:22px}
+@media (max-width:720px){.list{grid-template-columns:1fr}}
+/* вікно завдання */
+.card{border:2px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,32px);margin-top:18px}
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}.hdr h2{font-size:clamp(21px,2.6vw,28px)}
+.bk{border:0;background:none;color:var(--dk);font-weight:700;min-height:44px;padding:0}.bk:hover{text-decoration:underline}
+.pb{height:10px;background:var(--lav2);border-radius:3px;overflow:hidden;margin-top:14px}.pb i{display:block;height:100%;background:var(--p);transition:width .3s}
+.ask{font-size:17px;font-weight:600;margin-bottom:18px}
+.show{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;align-items:center;text-align:center;padding:clamp(14px,3vw,30px) 0 clamp(20px,3vw,34px);font-size:clamp(25px,4.4vw,42px);font-weight:700;font-family:var(--h);line-height:1.2}.show b.big{font-weight:800}.show u{text-decoration-color:var(--p);text-decoration-thickness:4px;text-underline-offset:6px}
+.show .gp{display:inline-block;min-width:1.4em;border-bottom:4px solid var(--p);color:var(--dk);text-align:center;line-height:1.05}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.pk button{min-height:54px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;font-weight:700;text-align:center;line-height:1.3}.pk button:hover:enabled{border-color:var(--p);background:var(--lav)}.pk button:disabled{cursor:default;color:inherit}
+.pk small{display:block;font-weight:400;font-size:14px;margin-top:6px}
+.ok{background:var(--okb)!important;border-color:var(--ok)!important}.no{background:var(--badb)!important;border-color:var(--bad)!important}
+.fb{border:2px solid;border-radius:10px;padding:16px 20px;margin-top:18px;display:grid;gap:6px}.fb>b{font:700 18px/1.3 var(--h)}.fb.ok>b{color:var(--ok)}.fb.no>b{color:var(--bad)}
+.act{margin-top:18px;justify-content:flex-end}
+.rx{display:flex;justify-content:center;align-items:flex-end;flex-wrap:wrap;font:800 clamp(28px,6vw,54px)/1.1 var(--h);padding:56px 0 30px}.rx .w{padding:0;font-weight:800}.rx .cur{background:var(--sun);border-radius:4px}.rx .off{color:#64507a99}
+.rx .w svg{stroke-width:4;top:-.5em}.rx .w .z{border-width:4px}.rx .qz{border:3px dashed var(--line);margin-left:.1em;padding:0 .14em;min-width:.8em;line-height:1.15}
+.ed{font-size:clamp(20px,3vw,28px);line-height:1.9;padding:10px 0 14px}.ed button{border:0;background:none;padding:4px 6px;border-radius:6px;border-bottom:2px dashed var(--line);line-height:1.35;min-height:44px}.ed s{color:var(--bad);margin-right:.3em}.ed button:hover:enabled{background:var(--lav)}.ed button:disabled{cursor:default;color:inherit}
+.ty{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ty input{flex:1 1 220px;max-width:380px;min-height:54px;border:2px solid var(--p);border-radius:10px;padding:8px 16px;font-size:20px;font-weight:600;background:#fff}
+.rs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 34px;align-items:center}.rs>b{font:800 clamp(54px,9vw,96px)/1 var(--h);color:var(--p)}
+.er{display:grid;gap:10px;margin-top:22px}.er>div{background:var(--badb);border-radius:10px;padding:14px 18px}.er s{color:var(--bad)}.er b{color:var(--ok)}
+</style>
+<section id="train" hidden><div class="in" id="tr"></div></section>
+
+<style>
+/* екран тесту НМТ */
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.strip button{width:44px;height:44px;border:2px solid var(--line);background:#fff;border-radius:6px;font-weight:700;padding:0}.strip button:hover{border-color:var(--p)}.strip .an{background:var(--lav2);border-color:var(--p)}.strip [aria-current=true]{background:var(--p)!important;border-color:var(--p)!important;color:#fff}
+.tm{font:800 24px/1 var(--h);font-variant-numeric:tabular-nums;background:var(--deep);color:#fff;border-radius:8px;padding:11px 16px}.tm.hot{background:var(--bad)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mute);font-size:15px;margin-bottom:12px}.meta b{color:var(--ink)}
+.qq{font-size:clamp(18px,2.1vw,21px);line-height:1.45;font-weight:600;margin-bottom:18px}.qq i{color:var(--dk)}
+.op{display:grid;gap:8px}.op button{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 14px;align-items:center;text-align:left;border:2px solid transparent;background:var(--lav);border-radius:8px;padding:10px 14px;min-height:54px;font-size:17px;line-height:1.4}.op button:hover:enabled{border-color:var(--p)}.op button:disabled{cursor:default;color:inherit}.op b{font:800 18px/1 var(--h);text-align:center}.op .sel{border-color:var(--p);background:#fff}.op small{grid-column:2;font-size:15px;line-height:1.45}
+.ans{margin-top:22px}.ans p{font-weight:600;margin-bottom:8px}
+.bl{border-collapse:separate;border-spacing:6px;width:auto;margin-left:-6px}.bl th{background:none;color:var(--ink);text-align:center;padding:0;font:700 17px/1.4 var(--h)}.bl td{padding:0;border:0;vertical-align:middle}.bl td:first-child{font-weight:700}.bl .rn{padding-right:6px;text-align:right;min-width:18px}
+.bx{width:44px;height:44px;border:2px solid var(--ink);background:#fff;border-radius:3px;padding:0;display:grid;place-items:center;font:800 0/1 var(--h)}.bx:hover:enabled{background:var(--lav2)}.bx:disabled{cursor:default}.bx[aria-pressed=true]::before{content:"";width:28px;height:28px;background:linear-gradient(45deg,transparent 45%,currentColor 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
+.bx.ok{color:var(--ok)}.bx.no{color:var(--bad)}.bx.ok:not([aria-pressed=true])::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--ok)}
+.mm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}.mm div{display:grid;gap:8px;align-content:start}.mm p{background:var(--lav);border-radius:8px;padding:10px 14px;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.bt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}.bt div{background:var(--lav);border-radius:10px;padding:16px}.bt b{font:800 28px/1.1 var(--h);display:block}
+.rv{margin-top:34px;padding-top:26px;border-top:2px solid var(--line)}
+@media (max-width:640px){.mm{grid-template-columns:1fr;gap:16px}.rs{grid-template-columns:1fr}.strip button{width:calc((100% - 30px)/6);max-width:52px}.act .btn{flex:1 1 auto}.bt{grid-template-columns:1fr 1fr}.op button{grid-template-columns:24px minmax(0,1fr);padding:10px 12px;gap:4px 10px}.card{padding:16px 14px}}
+@media (max-width:360px){.bx{width:40px;height:44px}.bl{border-spacing:4px}}
+</style>
+<section id="test" hidden><div class="in" id="te"></div></section>
+<section id="mistakes" hidden><div class="in" id="mi"></div></section>
+</main>
+<footer style="background:var(--lav);padding:28px 0"><div class="in" style="color:var(--mute);font-size:15px"><p>Тестові завдання: <a href="https://zno.osvita.ua/ukrmova/tag-budova_slova_slovotvir_2/">zno.osvita.ua</a>, матеріали курсу та авторські завдання у форматі НМТ. Правила: <a href="https://mova.gov.ua/storage/app/sites/19/2026/rishennja-komisiji/01-03/sdm-ukrayinskii-pravopis-vidannia.pdf">Український правопис, 2026</a>.</p></div></footer>
+<script>
+/* ===== ДАНІ ===== */
+const TOPICS={
+ b:['Будова слова й закінчення','th-b'],
+ r:['Спільнокореневі слова','th-r'],
+ z:['Значення префіксів і суфіксів','th-z'],
+ s:['Способи словотворення','th-s'],
+ f:['Фемінітиви й назви мешканців','th-f'],
+ p:['Правопис префіксів','th-p'],
+ u:['Правопис суфіксів, сполучні о, е, є','th-u']
+};
+const SRC={z:'zno.osvita.ua',n1:'НМТ-2024, 1 сесія',n2:'НМТ-2024, 2 сесія',p:'Матеріали курсу',a:'У форматі НМТ'};
+const L='АБВГД';
+const BANK=[],cnt={};
+// T(тема, джерело, умова, правильна літера, правило, ["варіант::пояснення", …])
+const T=(t,s,q,a,r,o)=>{cnt[t]=(cnt[t]||0)+1;BANK.push({id:t+cnt[t],t,s,q,a:L.indexOf(a),r,o:o.map(x=>x.split('::'))})};
+// M — логічні пари: рядки "слово::літера::пояснення"
+const M=(t,s,q,r,l,v,d)=>{cnt['m'+t]=(cnt['m'+t]||0)+1;BANK.push({id:'m'+t+cnt['m'+t],t,s,q,m:1,r,l:l.map(x=>x.split('::')),v,d})};
+
+/* --- Спільнокореневі --- */
+const Rr='Спільнокореневі слова мають і спільний корінь, і спільне значення. Поясни одне слово через інше: якщо пояснення природне, корінь спільний.';
+T('r','z','Спільнокореневими до слова <i>гнати</i> є всі слова, ОКРІМ','Г',Rr,['переганяти::Споріднене: ганяти, гнати. У корені чергуються голосні.','наздожену::Споріднене: гнати — жену. Чергування г // ж.','навздогінці::Споріднене: гнатися навздогін.','розігнутися::Інший корінь: від «гнути», а не «гнати».']);
+T('r','z','Спільнокореневими до слова <i>зір</i> є всі слова, ОКРІМ','Б',Rr,['прозріти::Споріднене: стати зрячим, почати бачити.','зоріти::Інший корінь: від «зоря» — світити, сяяти.','зиркати::Споріднене: кидати зір, поглядати.','неозорий::Споріднене: такий, що не охопиш зором.']);
+T('r','z','Спільнокореневим до слова <i>око</i> є','Б',Rr,['околиця::Інший корінь: від «коло» — те, що довкола.','заочний::Споріднене: за очі, без особистої присутності. Чергування к // ч.','оцінка::Інший корінь: від «ціна».','округ::Інший корінь: від «круг».']);
+T('r','z','Спільнокореневими до слова <i>роса</i> є всі слова, ОКРІМ','В',Rr,['росинка::Споріднене: краплина роси.','зрошення::Споріднене: зволоження. Чергування с // ш.','рослий::Інший корінь: від «рости» — високий на зріст.','росяний::Споріднене: укритий росою.']);
+T('r','z','Спільнокореневим до слова <i>сонний</i> є','Б',Rr,['унісон::Запозичене слово з коренем, що означає «звук».','спросонку::Споріднене: ще не прокинувшись від сну.','соняшник::Інший корінь: від «сонце».','підсоння::Інший корінь: від «сонце».']);
+T('r','z','Спільнокореневим до слова <i>колоти</i> є','А',Rr,['кілочок::Споріднене: кіл, кілок — загострена палиця. Чергування о // і.','довкілля::Інший корінь: від «коло» — те, що довкола.','колосальний::Запозичене слово: від «колос» — велетенська статуя.','заколоситися::Інший корінь: від «колос» (злаку).']);
+T('r','z','Спільнокореневим до слова <i>гора</i> є','А',Rr,['горянка::Споріднене: мешканка гір.','горечко::Інший корінь: від «горе».','горючий::Інший корінь: від «горіти».','гороскоп::Запозичене слово, з горами не пов’язане.']);
+T('r','z','Спільнокореневим до слова <i>міняти</i> є','Б',Rr,['замінувати::Інший корінь: від «міна» (вибуховий пристрій).','нерозмінний::Споріднене: такий, що його не розмінюють.','Міноборони::Мін- тут скорочення слова «міністерство».','міндобриво::Мін- тут скорочення слова «мінеральний».']);
+T('r','z','Спільнокореневим до слова <i>радити</i> є','Б',Rr,['радіо::Запозичене слово, корінь радіо-.','порада::Споріднене: те, що радять.','радист::Інший корінь: від «радіо».','радість::Інший корінь: від «радий». Звучить схоже, значення інше.']);
+T('r','z','Спільнокореневим до слова <i>голий</i> є','Б',Rr,['голограма::Запозичене слово, корінь означає «увесь, повний».','поголити::Споріднене: зробити голим, без волосся.','поголів’я::Інший корінь: від «голова».','голкіпер::Запозичене слово: від «гол» у спорті.']);
+T('r','z','Від слова <i>рука</i> походять усі слова, ОКРІМ','В',Rr,['рушник::Споріднене: ним витирають руки. Чергування к // ш.','поруччя::Споріднене: за нього тримаються рукою. Чергування к // ч.','порушник::Інший корінь: від «порушити», а не від «рука».','обіруч::Споріднене: обома руками.']);
+T('r','z','Спільнокореневим до слова <i>водити</i> є','Г',Rr,['водень::Інший корінь: від «вода».','водночас::Складене зі слів «в один час», корені -одн- і -час-.','водевіль::Запозичена назва театрального жанру.','водійський::Споріднене: водити → водій → водійський.']);
+T('r','z','Спільнокореневими до слова <i>крити</i> є всі слова, ОКРІМ','В',Rr,['відкриття::Споріднене: відкрити те, що було закрите.','закривати::Споріднене: крити — закривати.','скривити::Інший корінь: від «кривий».','покрівля::Споріднене: те, чим укрито будинок.']);
+T('r','z','Спільнокореневими до слова <i>пекти</i> є всі слова, ОКРІМ','Б',Rr,['випічка::Споріднене: те, що випекли. Чергування е // і та к // ч.','печеніг::Назва представника кочового народу. Корінь лише звучить подібно.','обпечений::Споріднене: обпекти.','пекарня::Споріднене: місце, де печуть.']);
+T('r','z','Спільнокореневими до слова <i>радість</i> є всі слова, ОКРІМ','А',Rr,['порада::Інший корінь: від «радити».','зрадіти::Споріднене: відчути радість.','радощі::Споріднене: те саме, що радість.','радісний::Споріднене: сповнений радості.']);
+
+/* --- Будова --- */
+const Rn='Не мають закінчення незмінні слова: прислівники, дієприслівники, інфінітиви, форми на -но, -то, частина запозичених іменників, службові слова.';
+T('b','z','Іменником є виділене слово в реченні','Б','Частину мови визначаємо за питанням і роллю в реченні. Добре (що?) — іменник, як? — прислівник, яке? — прикметник.',['Яке <u>добре</u> гостювання було завжди в бабусі!::Гостювання (яке?) добре — прикметник.','З усіх іспитів він отримав «<u>добре</u>».::Отримав (що?) «добре» — слово вжито як іменник.','Мені давно не було так <u>добре</u> й затишно.::Було (як?) добре — прислівник.','У нього було <u>добре</u>, щире серце.::Серце (яке?) добре — прикметник.']);
+T('b','z','Усі слова мають один префікс, корінь, один суфікс і закінчення в рядку','Г','Спершу відкинь рядки з прислівниками й дієприслівниками: у них немає закінчення. Далі порахуй префікси та суфікси.',['досвітній, прилетів, по-сільському, безпомилковий::По-сільському — прислівник без закінчення, у прилетів два суфікси: -і- та -в.','супутник, вистраждав, взимку, узаконений::Взимку — прислівник, закінчення немає.','надбудова, вивідавши, напарник, заземлений::Вивідавши — дієприслівник, закінчення немає.','виголошене, надлишок, припечений, приказка::Усе збігається: ви-голош-ен-е, над-лиш-ок (нульове закінчення), при-печ-ен-ий, при-каз-к-а.','затінок, викупив, якнайдобріший, переможний::Викупив має два суфікси (-и-, -в), а якнайдобріший — два префікси: як-, най-.']);
+T('b','z','Не змінюються всі слова в рядку','В',Rn,['творивши, замолоду, бюро, театр::Театр змінюється: театру, театром.','ложе, пенсне, рагу, ледве::Ложе змінюється: ложа, ложем.','поні, дивно, зранку, маестро::Два невідмінювані іменники та два прислівники. Жодне слово не змінюється.','човен, шість, мій, читав::Усі чотири змінюються: човна, шести, мого, читала.','кенгуру, кімоно, віче, пишучи::Віче змінюється: віча, вічем.']);
+T('b','z','Не відмінюються всі іменники в рядку','Б','Невідмінювані іменники запозичені й закінчуються на голосний. Але українські слова на -о, -е відмінюються: вікно, вапно, колесо.',['бюро, журі, вікно::Вікно відмінюється: вікна, вікном.','кенгуру, турне, ательє::Усі три іменники запозичені й мають одну форму.','тире, вапно, жалюзі::Вапно відмінюється: вапна, вапном.','графіті, інтерв’ю, колесо::Колесо відмінюється: колеса, колесом.']);
+T('b','z','Закінчення <i>-ий</i> має прикметник, утворений від слова','Д','Прикметники на -ній (м’яка група) часто творяться від слів зі значенням часу й місця: вечірній, колишній, задній.',['тепер::Теперішній — закінчення -ій.','колись::Колишній — закінчення -ій.','субота::Суботній — закінчення -ій.','вечір::Вечірній — закінчення -ій.','туман::Туманний — тверда група, закінчення -ий.']);
+T('b','z','Немає закінчення в обох словах рядка','Г',Rn,['ухвалено, збудований::Збудований — дієприкметник, закінчення -ий.','сорок, по-полтавськи::Сорок змінюється (сорока), тому має нульове закінчення.','горілиць, плакучі::Плакучі — прикметник, закінчення -і.','запанібрата, змито::Прислівник і безособова форма на -то: обидва незмінні.']);
+T('b','z','Немає закінчення в обох словах рядка','Б',Rn,['далечінь, пюре::Далечінь відмінюється (далечіні), закінчення нульове.','навіки, знаючи::Прислівник і дієприслівник — незмінні слова.','хачапурі, честь::Честь відмінюється (честі), закінчення нульове.','терези, відчувати::Терези мають закінчення -и: терезів, терезами.']);
+T('b','z','Не мають закінчення обидва слова в рядку','В',Rn,['гордість, вчасно::Гордість відмінюється (гордості), закінчення нульове.','метро, джунглі::Джунглі мають закінчення -і: джунглів, джунглями.','читаючи, кашне::Дієприслівник і невідмінюваний іменник: обидва незмінні.','розбито, блакить::Блакить відмінюється (блакиті), закінчення нульове.']);
+T('b','a','Нульове закінчення мають усі слова в рядку','А','Нульове закінчення є лише в змінних слів. Зміни слово: хліб — хліба, ніч — ночі. У незмінного слова закінчення немає зовсім.',['хліб, ніч, яблунь::Усі змінюються: хліба, ночі, яблуня. У цих формах закінчення нульове.','метро, степ, рік::Метро — незмінне слово, закінчення немає взагалі.','тиша, ліс, гай::Тиша має звукове закінчення -а.','день, учора, сіль::Учора — прислівник, закінчення немає.']);
+T('b','a','Форми того самого слова наведено в рядку','А','Форми слова відрізняються закінченнями, а спільнокореневі слова — префіксами й суфіксами.',['ліс, лісом, у лісах::Те саме слово в різних відмінках і числах.','ліс, лісок, лісовий::Спільнокореневі: додано суфікси -ок, -ов-.','ліс, лісник, праліс::Спільнокореневі: додано суфікс -ник і префікс пра-.','лісовий, лісовик, лісник::Три різні слова зі спільним коренем.']);
+M('b','p','Установіть відповідність між словом та його будовою.','Почни з пошуку незмінного слова, потім порахуй частини перед коренем і після нього.',['прекрасний::Г::Пре-крас-н-ий.','праліс::А::Пра-ліс, закінчення нульове (праліс — пралісу).','місток::Б::Міст-ок, закінчення нульове (місток — містка).','щовечора::В::Прислівник: що-вечор-а, де -а — суфікс. Закінчення немає.'],['префікс, корінь, нульове закінчення','корінь, суфікс, нульове закінчення','префікс, корінь, суфікс, без закінчення','префікс, корінь, суфікс, звукове закінчення','корінь, суфікс, звукове закінчення'],'Д зайва: таку будову має, наприклад, слово «лісовий» без префікса.');
+
+/* --- Значення афіксів --- */
+const Rz='Однакова форма ще не означає однакового значення. Постав до кожного слова запитання: це особа, предмет, місце, дія чи зменшена назва?';
+T('z','z','Суфікс <i>-інн-(я)</i> має різне значення в словах рядка','Б',Rz,['носіння, говоріння::Обидва слова називають дію: носити, говорити.','гасіння, коріння::Гасіння — дія, коріння — збірна назва (багато коренів).','ходіння, шарудіння::Обидва слова називають дію: ходити, шарудіти.','терпіння, водіння::Обидва утворено від дієслів: терпіти, водити.']);
+T('z','z','Суфікс <i>-ищ-</i> має однакове значення в усіх словах, ОКРІМ','Б',Rz,['родовище::Місце, де залягають корисні копалини.','вовчище::Збільшений, згрубілий образ вовка.','попелище::Місце, де щось згоріло.','сховище::Місце, де щось зберігають.']);
+T('z','z','Суфікс <i>-ик-</i> має інше значення, ніж в інших словах, у слові','А',Rz,['історик::Називає особу за фахом.','братик::Зменшено-пестлива назва: брат — братик.','зайчик::Зменшено-пестлива назва: заєць — зайчик.','лебедик::Зменшено-пестлива назва: лебідь — лебедик.']);
+T('z','z','Суфікс <i>-ен-</i> має інше значення, ніж в інших словах, у слові','В',Rz,['зайченя::Маля тварини.','кошеня::Маля тварини.','печеня::Назва страви, а не маляти.','козеня::Маля тварини.']);
+T('z','z','Суфікс <i>-ок</i> має однакове значення в усіх словах, ОКРІМ','Б',Rz,['жучок::Зменшена назва: жук — жучок.','жовток::Частина яйця за кольором, зменшеності немає.','лужок::Зменшена назва: луг — лужок.','грибок::Зменшена назва: гриб — грибок.']);
+T('z','z','Суфікс <i>-ин-</i> має однакове значення в усіх словах, ОКРІМ','В',Rz,['бадилина::Одиничний предмет із сукупності: бадилля — бадилина.','стеблина::Одиничний предмет: одне стебло.','височина::Форма рельєфу, підвищена місцевість.','соломина::Одиничний предмет: солома — соломина.']);
+T('z','z','Суфікс <i>-ств-</i> має однакове значення в усіх словах, ОКРІМ','Б',Rz,['людство::Збірна назва: усі люди.','презирство::Назва почуття, а не сукупність осіб.','потомство::Збірна назва: усі нащадки.','студентство::Збірна назва: усі студенти.']);
+T('z','n1','Префікс <i>від-</i> має однакове значення в усіх словах, ОКРІМ','Б',Rz,['відбігти::Віддалення: бігом перемістити себе далі.','відробити::Компенсація: виконати належне, повернути працею.','відлетіти::Віддалення в польоті.','відповзти::Віддалення повзком.']);
+T('z','z','Суфікс <i>-ун</i> має однакове значення в усіх словах, ОКРІМ','Г',Rz,['мовчун::Особа за ознакою: багато мовчить.','бігун::Особа за дією: бігає.','стрибун::Особа за дією: стрибає.','двигун::Механізм, а не особа.']);
+T('z','z','Префікс <i>при-</i> має однакове значення в усіх словах, ОКРІМ','А',Rz,['приспати::Результат: домогтися, щоб хтось заснув.','прибігти::Наближення бігом.','приїхати::Наближення транспортом.','прийти::Наближення пішки.']);
+T('z','z','Суфікс <i>-ець</i> має однакове значення в усіх словах, ОКРІМ','В',Rz,['камінець::Зменшена назва: камінь — камінець.','ремінець::Зменшена назва: ремінь — ремінець.','синець::Слід від удару, названий за кольором.','вітерець::Зменшена назва: вітер — вітерець.']);
+T('z','z','Суфікс <i>-ець</i> має однакове значення в усіх словах, ОКРІМ','А',Rz,['прапорець::Зменшена назва предмета: прапор — прапорець.','промовець::Особа за дією: виголошує промову.','виконавець::Особа за дією: виконує.','початківець::Особа за ознакою: лише починає.']);
+T('z','z','Префікс <i>при-</i> має однакове значення в усіх словах, ОКРІМ','А',Rz,['присісти::Неповна дія: сісти ненадовго або не до кінця.','прибудувати::Приєднання: додати до будівлі.','прикріпити::Приєднання: закріпити на чомусь.','приклеїти::Приєднання за допомогою клею.']);
+T('z','z','Префікс <i>від-</i> має однакове значення в усіх словах, ОКРІМ','В',Rz,['відлетіти::Віддалення в польоті.','відтягнути::Віддалення: перемістити вбік.','відгриміти::Завершення дії: перестати гриміти.','відпливти::Віддалення водою.']);
+T('z','z','Суфікс <i>-ер</i> має однакове значення в обох словах рядка','В',Rz,['міксер, інженер::Прилад і особа.','лайнер, дизайнер::Транспорт і особа.','акціонер, байкер::Обидва слова називають осіб.','блендер, пенсіонер::Прилад і особа.']);
+T('z','z','Суфікс <i>-ень</i> має однакове значення в усіх словах, ОКРІМ','А',Rz,['червень::Назва місяця.','учень::Назва особи.','велетень::Назва особи за ознакою.','красень::Назва особи за ознакою.']);
+T('z','z','Суфікс <i>-ник</i> має однакове значення в усіх словах, ОКРІМ','Б',Rz,['розвідник::Особа за діяльністю.','довідник::Книжка, тобто предмет.','керівник::Особа за діяльністю.','наставник::Особа за діяльністю.']);
+
+/* --- Способи --- */
+const Rs='Знайди найближче твірне слово й подивися, що саме додали або забрали. Якщо немає слова лише з префіксом і лише із суфіксом, спосіб префіксально-суфіксальний.';
+T('s','a','Префіксально-суфіксальним способом утворено слово','А',Rs,['безмежний::Межа → без- + меж + -н(ий). Префікс і суфікс додали одночасно.','прадід::Дід → пра- + дід. Лише префікс.','вітерець::Вітер → вітер + -ець. Лише суфікс.','перехід::Переходити → перехід. Суфікс відкинули, спосіб безафіксний.']);
+T('s','a','Безафіксним способом утворено всі слова в рядку','А',Rs,['заклик, переділ, вимір::Від закликати, переділити, виміряти: суфікси відкинуто.','читання, біг, спів::Читання утворено суфіксом: читати → читання.','перехід, зліт, лісок::Лісок утворено суфіксом -ок від «ліс».','вихід, приїзд, радість::Радість утворено суфіксом -ість від «радий».']);
+T('s','a','Префіксальним способом утворено всі слова в рядку','А',Rs,['прадід, зависокий, невеликий::Дід, високий, великий + префікс. Частина мови не змінилася.','підвіконня, узлісся, пришкільний::Префіксально-суфіксальний спосіб: слів «віконня», «лісся» немає, а «при школі» → пришкільний.','перехід, запис, виліт::Безафіксний спосіб: від переходити, записати, вилетіти.','дубок, лісник, київський::Суфіксальний спосіб: дуб, ліс, Київ + суфікс.']);
+T('s','a','За допомогою сполучного голосного утворено всі слова, ОКРІМ','В','Інтерфікси о, е, є поєднують основи складних слів. У складноскорочених словах їх зазвичай немає.',['зорепад::Зор-е-пад: інтерфікс е.','хмарочос::Хмар-о-чос: інтерфікс о.','медсестра::Скорочене «медична» + «сестра», сполучного голосного немає.','життєлюб::Житт-є-люб: інтерфікс є.']);
+T('s','a','Іменник, що утворився внаслідок переходу з іншої частини мови, ужито в реченні','А','Прикметник, що перейшов в іменник, відповідає на питання хто? що? і не залежить від іншого іменника.',['<u>Черговий</u> приніс журнал.::Приніс (хто?) черговий. Колишній прикметник став іменником.','Приїхав <u>черговий</u> автобус.::Автобус (який?) черговий — прикметник.','<u>Учень</u> прочитав цікаву книжку.::Учень — іменник, утворений суфіксом -ень, а не переходом.','<u>Зимовий</u> ранок видався морозним.::Ранок (який?) зимовий — прикметник.']);
+T('s','a','Слово <i>незалежність</i> утворено способом','А',Rs,['суфіксальним::Незалежний → незалежність: останнім додали суфікс -ість.','префіксальним::Префікс не- вже був у твірному слові «незалежний».','префіксально-суфіксальним::Префікс і суфікс додавали не водночас: спершу незалежний, потім незалежність.','безафіксним::Нічого не відкидали, навпаки, додали суфікс.']);
+M('s','a','Установіть відповідність між словом і способом його творення.',Rs,['пригірок::В::Гора → при- + гір + -ок одночасно: слів «пригора» і «гірок» у цьому значенні немає.','спів::Г::Співати → спів: суфікс відкинуто.','праліс::А::Ліс → праліс: додано тільки префікс.','лісник::Б::Ліс → лісник: додано тільки суфікс.'],['префіксальний','суфіксальний','префіксально-суфіксальний','безафіксний','складання основ'],'Д зайва: складанням основ утворено, наприклад, «лісостеп».');
+M('s','a','Установіть відповідність між виділеним словом і способом його творення.',Rs,['не забувай своє <u>минуле</u>::Б::Минуле (що?) — прикметник перейшов в іменник.','скляний <u>хмарочос</u>::В::Хмари + чесати: дві основи й інтерфікс о.','реєстрація на <u>НМТ</u>::А::Перші букви назви «національний мультипредметний тест».','<u>предобра</u> душа::Г::Добрий → предобрий: лише префікс.'],['абревіація','перехід з однієї частини мови в іншу','складання основ','префіксальний','безафіксний'],'Д зайва: безафіксним способом утворено, наприклад, «перехід».');
+
+/* --- Фемінітиви --- */
+const Rf='Правопис 2026, § 32: -к- поєднується з різними основами, -иц- — насамперед з -ник та -ень, -ин- — з -ець і приголосним, -ес- уживаємо рідко.';
+T('f','z','Помилково утворено слово','Б',Rf,['виконавиця::Правильно: виконавець — виконавиця.','гардеробщиця::Помилка: суфікс -щиц- тут не за нормою. Правильно: гардеробниця.','кравчиня::Правильно: кравець — кравчиня.','вихователька::Правильно: вихователь — вихователька.','спортсменка::Правильно: спортсмен — спортсменка.']);
+T('f','z','За допомогою суфікса <i>-ин-(я)</i> можна утворити фемінітиви від усіх слів, ОКРІМ','В',Rf,['кравець::Кравчиня: -ець + -ин(я), ц // ч.','творець::Творчиня: -ець + -ин(я), ц // ч.','друкар::Друкарка: тут суфікс -к-.','майстер::Майстриня: основа на приголосний + -ин(я).']);
+T('f','z','Фемінітиви на <i>-иця</i> можна утворити від усіх слів, ОКРІМ','В',Rf,['виконавець::Виконавиця.','боржник::Боржниця: основа на -ник.','продавець::Продавчиня: суфікс -ин(я).','чиновник::Чиновниця: основа на -ник.']);
+T('f','p','Від усіх іменників можна утворити фемінітиви із суфіксом <i>-к(а)</i>, ОКРІМ','Б',Rf,['ілюстратор::Ілюстраторка.','кравець::Кравчиня: суфікс -ин(я).','доповідач::Доповідачка.','кореспондент::Кореспондентка.']);
+T('f','a','Правильно утворено всі фемінітиви в рядку','А',Rf,['директорка, філологиня, науковиця::Суфікси -к-, -ин(я), -иц(я) дібрано за нормою.','директорша, авторка, учениця::Директорша — розмовне слово, часто зі значенням «дружина директора». Норма: директорка.','редакторка, лікариха, плавчиня::Лікариха — розмовне. Норма: лікарка.','кур’єрша, дизайнерка, кравчиня::Кур’єрша — розмовне. Норма: кур’єрка.']);
+T('f','a','Додавання суфікса <i>-к(а)</i> дасть назву предмета, а не жінки, якщо твірне слово','А','Після творення фемінітива перевір значення: чи не збігся він із назвою предмета.',['пілот::Пілотка — головний убір, значення слова змінилося.','редактор::Редакторка — жінка, яка редагує.','журналіст::Журналістка — жінка-фахівчиня.','блогер::Блогерка — жінка, яка веде блог.']);
+T('f','p','Назви жителів міст із суфіксом <i>-анин (-янин)</i> можна утворити від усіх слів, ОКРІМ','Б','-анин / -янин мають назви мешканців багатьох міст на -цьк, -ськ, -ця, -ці, -ів. Але завжди звіряйся зі словником.',['Луцьк::Лучанин.','Херсон::Херсонець: суфікс -ець.','Луганськ::Луганчанин.','Харків::Харків’янин.']);
+T('f','a','Назву мешканця міста утворено НЕПРАВИЛЬНО в рядку','В','Міста на -ів традиційно мають -’янин (львів’янин, харків’янин) або -ець (чернігівець).',['Вінниця — вінничанин::Правильно: ц // ч + -анин.','Чернівці — чернівчанин::Правильно: ц // ч + -анин.','Харків — харківчанин::Помилка. Правильно: харків’янин.','Черкаси — черкащанин::Правильно: словникова форма черкащанин.']);
+T('f','a','Правильно утворено всі назви мешканок у рядку','А','Чоловіча назва на -анин дає жіночу на -анка, на -ець — жіночу на -ка: вінничанка, херсонка.',['киянка, львів’янка, одеситка::Киянин, львів’янин, одесит → жіночі форми на -ка.','вінничанка, полтавка, харківчанка::Помилка: харків’янка.','лучанка, сумчанка, одеська::Помилка: одеська — прикметник, а мешканка — одеситка.','дніпрянка, рівнянка, житомирка::Помилка: житомирянка.']);
+M('f','a','Установіть відповідність між містом і суфіксом у назві його мешканця.','Назви мешканців пишемо з малої літери. Суфікс перевіряємо за словником.',['Полтава::В::Полтавець.','Вінниця::Г::Вінничанин, ц // ч.','Одеса::А::Одесит.','Львів::Б::Львів’янин.'],['-ит','-янин','-ець','-анин','-ак'],'Д зайва: -ак є у словах на зразок «подоляк», але не в цих назвах.');
+M('f','a','Установіть відповідність між іменником і суфіксом утвореного від нього фемінітива.',Rf,['майстер::В::Майстриня.','учень::Б::Учениця: основа на -ень.','редактор::А::Редакторка.','поет::Г::Поетеса. Це єдине слово тут, яке поєднується з -ес-.'],['-к-','-иц-','-ин-','-ес-','-их-'],'Д зайва: -их- надає слову розмовного забарвлення або значення «дружина».');
+
+/* --- Префікси --- */
+const Rpre='Пре- = «дуже» (премудрий) або старослов’янське слово (престол). При- = наближення, приєднання, неповна дія. Прі- лише в словах прізвище, прізвисько, прірва.';
+const Rz2='Перед к, п, т, ф, х («кафе ПТаХ») пишемо с-, перед іншими приголосними з-, перед важким збігом приголосних зі-.';
+T('p','z','Літеру <i>и</i> на місці пропуску треба писати в усіх словах у рядку','А',Rpre,['пр..буток, пр..крашений, пр..своїти::Прибуток, прикрашений, присвоїти: усюди при-.','пр..бічник, пр..славний, пр..леглий::Преславний = дуже славний, пишемо е.','пр..ховати, пр..звище, пр..гріти::Прізвище — один із трьох винятків, пишемо і.','пр..подобний, пр..бій, пр..вабити::Преподобний — старослов’янське слово, пишемо е.']);
+T('p','n2','Префікс <i>з-</i> треба писати на місці пропуску в усіх словах рядка','А',Rz2,['..сохнути, ..чавити, ..жувати::Зсохнути, зчавити, зжувати: с, ч, ж не входять до «кафе ПТаХ».','..жати, ..тихати, ..давлювати::Стихати: перед т пишемо с-.','..садити, ..бавити, ..причинити::Спричинити: перед п пишемо с-.']);
+T('p','n1','Префікс <i>с-</i> треба писати в усіх словах рядка','Б',Rz2,['..товщення, ..жалитися, ..поєний::Зжалитися: перед ж пишемо з-.','..качати, ..формувати, ..поконвіків::Скачати, сформувати, споконвіків: к, ф, п входять до «кафе ПТаХ».','..підлоба, ..чеплений, ..касування::Зчеплений: перед ч пишемо з-.','..ціджений, ..худнути, ..тягнення::Зціджений: перед ц пишемо з-.']);
+T('p','p','Правильно написано всі слова в рядку','А',Rz2+' Роз- і без- завжди з літерою з.',['скасований, розтривожений, безтурботний, припинений::Усі чотири слова відповідають правилам.','зхвалення, безапеляційний, розмовний, преморожений::Помилки: схвалення (перед х), приморожений (неповна дія).','безконтактний, призвісько, розрекламований, списаний::Помилка: прізвисько.','пресмачний, сфотографований, безмірний, росщеплений::Помилка: розщеплений, бо префікса рос- немає.']);
+T('p','a','Префікс <i>зі-</i> треба писати в усіх словах рядка','А',Rz2,['..псувати, ..ткнення, ..ставити::Зіпсувати, зіткнення, зіставити: корінь починається збігом приголосних.','..грати, ..бити, ..в’ялий::Збити: після б іде голосний, вистачає з-.','..м’яти, ..тиснути, ..рвати::Стиснути: перед т пишемо с-.','..гнути, ..класти, ..бгати::Скласти: перед к пишемо с-.']);
+T('p','a','Літеру <i>і</i> на місці пропуску треба писати в усіх словах рядка','А',Rpre,['пр..рва, пр..звище, пр..звисько::Саме ці три слова пишемо з прі-.','пр..бій, пр..рва, пр..стол::Прибій (наближення), престол (старослов’янське).','пр..звисько, пр..вітати, пр..мудрий::Привітати, премудрий (дуже мудрий).','пр..звище, пр..морський, пр..красний::Приморський (при морі), прекрасний.']);
+T('p','a','Літеру <i>е</i> на місці пропуску треба писати в усіх словах рядка','А',Rpre,['пр..мудрий, пр..подобний, пр..великий::Премудрий і превеликий = дуже, преподобний — старослов’янське.','пр..стол, пр..красити, пр..добрий::Прикрасити — дієслово з при-.','пр..зирство, пр..вабливий, пр..веселий::Привабливий — пишемо при-.','пр..чудовий, пр..бережний, пр..сісти::Прибережний (при березі), присісти (неповна дія).']);
+T('p','a','Орфографічну помилку допущено в слові','В','Префікси роз-, без- (через-, об-, під-, від-, над-, між-) не змінюють кінцевого приголосного на письмі.',['безкорисливий::Правильно: без- завжди із з.','розповідь::Правильно: роз- завжди із з, хоч чуємо інакше.','росклад::Помилка. Правильно: розклад.','безпечний::Правильно: без- завжди із з.']);
+
+/* --- Суфікси --- */
+const Rov='-ов- після твердого приголосного або з наголошеним закінченням (кульови́й). -ев- після м’якого й шиплячого з наголосом на основі (груше́вий). -єв- після й та подовженого м’якого (миттє́вий).';
+const Rsk='г, ж, з + ськ = зьк. к, ч, ц + ськ = цьк. х, ш, с + ськ = ськ. Так само змінюється -ств-: зтв, цтв, ств.';
+T('u','z','Від усіх іменників рядка можна утворити прикметники із суфіксом <i>-ов-</i>','Д',Rov,['метр, травень, дощ, нуль::Травневий: м’який приголосний, наголос на основі.','пурпур, емаль, груша, край::Емалевий, грушевий.','парча, кварц, гроза, шовк::Парчевий: шиплячий, наголос на основі.','ліс, кільце, кришталь, глянець::Кільцевий, кришталевий, глянцевий.','калина, казка, поле, марш::Калиновий, казковий, польовий, маршовий.']);
+T('u','z','Від усіх іменників рядка можна утворити прикметники із суфіксом <i>-ев- (-єв-)</i>','В',Rov,['взірець, куля, корабель, матч::Кульовий: наголос на закінченні.','калач, липень, вуглець, плащ::Плащовий: наголос на закінченні.','корінець, криця, значення, замша::Корінцевий, крицевий, значеннєвий, замшевий.','мить, баржа, карамель, кварц::Кварцовий: після твердого ц пишемо -ов-.','вишня, сіль, журавель, куниця::Сольовий: наголос на закінченні.']);
+T('u','z','Суфікс <i>-ев-</i> має прикметник, утворений від слова','Б',Rov,['край::Крайовий: наголос на закінченні.','груша::Грушевий: після шиплячого, наголос на основі.','кущ::Кущовий: наголос на закінченні.','кварц::Кварцовий: ц тут твердий.','вечір::Вечоровий або вечірній: р твердий, суфікса -ев- немає.']);
+T('u','z','Суфікс <i>-ов-</i> має прикметник, утворений від іменника','А',Rov,['плащ::Плащовий: після шиплячого, наголос на закінченні.','читач::Читацький: суфікс -цьк-.','ситець::Ситцевий: ц м’який, наголос на основі.','насіння::Насіннєвий: після подовженого м’якого пишемо -єв-.']);
+T('u','z','Неправильно утворено слово','А','Перевір, чи не перенесли в слово чужий суфікс. Прикметник від «меблі» має суфікс -ев-.',['мебельний::Калька. Правильно: меблевий.','харчовий::Правильно: харч + -ов-, наголос на закінченні.','роздрібний::Правильно: роздрібна торгівля.','критичний::Правильно: критика — критичний.','терміновий::Правильно: термін + -ов-.']);
+T('u','z','Неправильно утворено слово','В','Дієслова іншомовного походження переважно мають суфікс -ува- без -ир-: стимулювати, дискутувати. -ир- лишається в окремих словах: лідирувати.',['стимулювати::Правильно.','вислуховувати::Правильно.','дискутирувати::Помилка: зайвий суфікс -ир-. Правильно: дискутувати.','лідирувати::Правильно: це одне зі слів, де -ир- зберігаємо.']);
+T('u','n2','Із суфіксом <i>-цтв-</i> треба писати всі слова в рядку','А',Rsk,['гірни..о, парубо..о, юна..о::Гірник, парубок, юнак: к + ств = цтв.','стріле..о, лицар..о, воя..о::Лицарство: р не змінюється.','тка..о, люд..о, молоде..о::Людство: д зберігаємо.','коза..о, краве..о, агент..о::Агентство: т зберігаємо.']);
+T('u','p','Правильно написано всі похідні слова в рядку','Г',Rsk,['Запоріжжя — запорізький, чех — чеський, Цюрих — цюриський::Помилка: цюрихський — виняток, х зберігається.','Прага — пражський, козак — козацький, Овруч — овруцький::Помилка: празький (г + ськ = зьк).','Буг — бузький, латиш — латиський, Париж — парижський::Помилка: паризький (ж + ськ = зьк).','Рига — ризький, узбек — узбецький, Дрогобич — дрогобицький::Усе правильно: г → зьк, к → цьк, ч → цьк.']);
+T('u','p','Присвійний прикметник НЕПРАВИЛЬНО утворено в рядку','Б','Від іменників твердої групи: -ов-. Від м’якої й мішаної: -ев- / -єв-.',['майстрова гітара::Майстер — тверда група, -ов-.','скрипальова мрія::Помилка. Скрипаль — м’яка група: скрипалева.','фермерова техніка::Фермер — тверда група, -ов-.','піснярева сопілка::Пісняр (пісняреві) — м’яка група, -ев-.','кобзареве слово::Кобзар (кобзареві) — м’яка група, -ев-.']);
+T('u','p','Помилку в написанні прикметникового суфікса допущено в рядку','Г',Rov,['вишневий, замшевий::Правильно: м’який і шиплячий, наголос на основі.','магнієвий, маршовий::Правильно: після й — -єв-, марш — маршовий.','плюшевий, палацовий::Правильно: ш і наголос на основі; у «палац» ц твердий.','гайовий, алюмінійовий::Помилка: алюмінієвий. Гайовий правильно, бо наголос на закінченні.','тіньовий, почуттєвий::Правильно: наголос на закінченні; після подовженого т — -єв-.']);
+T('u','p','Усі слова треба писати зі сполучною буквою <i>о</i> в рядку','А','О — після твердого приголосного, е — після м’якого, є — після й та подовженого м’якого.',['тисяч..літній, гірнич..рудний, світ..гляд, дощ..мір::Тисячолітній, гірничорудний, світогляд, дощомір.','крок..мір, зор..пад, овоч..сховище, прац..любний::Зорепад, овочесховище, працелюбний пишемо з е.','піш..хід, брон..бійний, житт..дайний, чорн..земний::Бронебійний пишемо з е, життєдайний — з є.','земл..роб, вол..любний, вогн..гасник, бур..лом::Землероб, волелюбний, вогнегасник, бурелом — з е.']);
+T('u','a','Прикметники із суфіксом <i>-цьк-</i> можна утворити від усіх назв у рядку','А',Rsk,['Кагарлик, Вінниця, Бахмач::Кагарлицький, вінницький, бахмацький.','Гадяч, Трускавець, Хотин::Хотинський: н не змінюється.','Прилуки, Кременець, Хуст::Хустський: т зберігаємо.','Дрогобич, Острог, Хмільник::Острозький: г + ськ = зьк.']);
+T('u','a','Букви <i>чч</i> на місці пропуску треба писати в усіх словах рядка','А','-цьк- + -ин(а) = -ччин(а). -ськ- + -ин(а) = -щин(а). Виняток: Галичина.',['Доне..ина, Туре..ина, Хмельни..ина::Донецький, турецький, хмельницький → чч.','Вінни..ина, Луган..ина, Німе..ина::Луганський → Луганщина.','Гали..ина, Доне..ина, Слова..ина::Галичина — виняток з однією ч.','Черка..ина, Туре..ина, Вінни..ина::Черкаський → Черкащина.']);
+T('u','a','Кінцевий приголосний основи зберігається перед суфіксом <i>-ськ-</i> у прикметнику, утвореному від слова','А','Зміни не відбуваються в низці слів іншомовного походження: казахський, цюрихський, баскський, тюркський, нью-йоркський, іракський та ін.',['казах::Казахський — виняток, х зберігаємо.','чех::Чеський: х + ськ = ськ.','волох::Волоський: х + ськ = ськ.','Сиваш::Сиваський: ш + ськ = ськ.']);
+M('u','a','Установіть відповідність між назвою міста та тим, що відбувається під час творення прикметника на -ськ-.',Rsk,['Кременчук::Б::Кременчуцький: к + ськ = цьк.','Нью-Йорк::Г::Нью-йоркський — виняток.','Рига::А::Ризький: г + ськ = зьк.','Одеса::В::Одеський: с + ськ = ськ.'],['виникає суфікс -зьк-','виникає суфікс -цьк-','кінцевий приголосний зливається із суфіксом у -ськ-','кінцевий приголосний зберігається: це виняток','з’являється подвоєння чч'],'Д зайва: чч виникає в назвах країв на -ччина, а не в прикметниках.');
+
+/* в авторських завданнях правильний варіант стоїть на різних місцях */
+BANK.filter(q=>q.s==='a'&&!q.m).forEach((q,i)=>{const k=[2,1,3,0,3,1,2][i%7],ok=q.o.splice(q.a,1)[0];q.a=Math.min(k,q.o.length);q.o.splice(q.a,0,ok)});
+
+/* ===== ТРЕНУВАЛЬНІ ВПРАВИ ===== */
+const MT={п:'Префікс',к:'Корінь',с:'Суфікс',з:'Закінчення',и:'Інтерфікс',ф:'Постфікс'};
+const MH={п:'Префікс стоїть перед коренем.',к:'Корінь спільний для всіх споріднених слів.',с:'Суфікс стоїть після кореня, до закінчення.',з:'Закінчення змінюється разом із формою слова.',и:'Інтерфікс — голосний, що з’єднує два корені.',ф:'Постфікс стоїть після закінчення або наприкінці слова: -ся, -небудь.'};
+const WAY={п:'Префіксальний',с:'Суфіксальний',пс:'Префіксально-суфіксальний',б:'Безафіксний',о:'Складання',а:'Абревіація',в:'Перехід в іншу частину мови'};
+const WAYH={п:'Префіксальний: до готового слова додали лише префікс.',с:'Суфіксальний: додали лише суфікс.',пс:'Префіксально-суфіксальний: префікс і суфікс додали одночасно.',б:'Безафіксний: від дієслова чи прикметника відкинули суфікс і закінчення.',о:'Складання: поєднали слова, основи або їхні частини.',а:'Абревіація: узяли перші букви чи звуки кількох слів.',в:'Перехід: форма та сама, а частина мови інша.'};
+const RULE={з:'з- пишемо перед усіма приголосними, крім к, п, т, ф, х.',с:'с- пишемо лише перед к, п, т, ф, х.',зі:'зі- потрібен перед важким збігом приголосних.',пре:'пре- можна замінити на «дуже» або це старослов’янське слово.',при:'при- означає наближення, приєднання, неповноту дії чи місце.',прі:'прі- буває лише в прізвище, прізвисько, прірва.',
+ ов:'-ов- пишемо після твердого або з наголосом на закінченні.',ев:'-ев- пишемо після м’якого й шиплячого, коли наголос на основі.',єв:'-єв- пишемо після й та подовженого м’якого.',
+ ськ:'-ськ- дають х, ш, с та незмінні приголосні.',цьк:'-цьк- дають к, ч, ц.',зьк:'-зьк- дають г, ж, з.',ств:'-ств- дають х, ш, с та незмінні приголосні.',цтв:'-цтв- дають к, ч, ц.',зтв:'-зтв- дають г, ж, з.',
+ щ:'щ виникає з прикметника на -ськ-.',чч:'чч виникає з прикметника на -цьк-.',ч:'Одна ч лише у винятку Галичина.'};
+const DECKS=[
+{id:'parse',n:'Морфемний рентген',d:'Визнач кожну частину слова. Наприкінці слово збереться зі схемою.',t:'th-b',kind:'parse',items:[
+ ['без:п меж:к н:с ий:з','Межа → безмежний. Меж- — корінь, -н- — прикметниковий суфікс.'],
+ ['пра:п ліс:к ∅:з','Праліс — пралісу: слово змінюється, тому закінчення є, але нульове.'],
+ ['міст:к ок:с ∅:з','Міст → місток. Нульове закінчення видно з форми «містка».'],
+ ['земл:к е:и мір:к ∅:з','Земля + міряти. Після м’якого л пишемо інтерфікс е.'],
+ ['при:п береж:к н:с ий:з','При березі → прибережний. Чергування г // ж у корені.'],
+ ['смі:к я:с ти:с ся:ф','Інфінітив незмінний, тому закінчення немає. -ся — постфікс.'],
+ ['під:п сніж:к ник:с ∅:з','Під снігом → підсніжник. Чергування г // ж.'],
+ ['що:п вечор:к а:с','Щовечора — прислівник, він не має закінчення. Кінцеве -а — суфікс.'],
+ ['тепл:к о:и хід:к ∅:з','Тепло + ходити. Після твердого л пишемо інтерфікс о.'],
+ ['пра:п баб:к ус:с я:з','Прабабуся — прабабусі: закінчення -я.']]},
+{id:'roots',n:'Родич чи самозванець',d:'Два слова схожі. Чи справді в них один корінь?',t:'th-r',kind:'pick',opts:['Спільний корінь','Різні корені'],oh:['Спільний корінь має не лише звучати однаково, а й нести спільне значення.','Чергування звуків не робить корені різними: ніч — нічний, рука — ручка.'],q:x=>`<b class="big">${x[0]}</b><b class="big">${x[1]}</b>`,ask:'Ці слова спільнокореневі?',items:[
+ ['ліс','лісовик',0,'Лісовик — істота, що живе в лісі.'],['гора','горіти',1,'Гора — рельєф, горіти — палати.'],['вода','підводний',0,'Підводний — той, що під водою.'],['вода','водій',1,'Водій — той, хто водить. Корінь від «водити».'],['сіль','солоний',0,'Чергування і // о, значення спільне: містить сіль.'],['носити','перенісся',1,'Перенісся — частина носа. Це «ніс», а не «носити».'],['зоря','сузір’я',0,'Сузір’я — група зір. Чергування о // і.'],['бік','узбіччя',0,'Узбіччя — те, що збоку дороги. Чергування к // ч.'],['гострий','гостювати',1,'Гостювати — бути гостем.'],['гість','гостинець',0,'Гостинець — подарунок від гостя.'],['радий','порадник',1,'Порадник — той, хто радить.'],['день','щоденник',0,'Щоденник ведуть щодня.'],['місто','розміститися',1,'Розміститися — зайняти місце, а не місто.'],['сонце','сонливий',1,'Сонливий — від «сон».']]},
+{id:'ways',n:'Фабрика слів',d:'Яким способом утворено слово?',t:'th-s',kind:'pick',opts:Object.values(WAY),ok:Object.keys(WAY),oh:Object.values(WAYH),q:x=>`<b class="big">${x[0]}</b>`,ask:'Яким способом утворено слово?',items:[
+ ['зависокий','п','Високий → зависокий.'],['вітерець','с','Вітер → вітерець.'],['безмежний','пс','Межа → безмежний, слів «безмежа» і «межний» немає.'],['перехід','б','Переходити → перехід.'],['зорепад','о','Зорі + падати, інтерфікс е.'],['НМТ','а','Національний мультипредметний тест.'],['<u>Хворий</u> одужав','в','Одужав (хто?) хворий: прикметник став іменником.'],['прабабуся','п','Бабуся → прабабуся.'],['узлісся','пс','Ліс → уз- + ліс + -я з подовженням.'],['спів','б','Співати → спів.'],['читач','с','Читати → читач.'],['медсестра','о','Медична + сестра: складноскорочене слово.'],['підвіконня','пс','Вікно → під- + вікон + -н(я).'],['запис','б','Записати → запис.'],['Думай про <u>майбутнє</u>','в','Думай (про що?) про майбутнє: прикметник став іменником.'],['ЄС','а','Європейський Союз.']]},
+{id:'pref',n:'Кафе «Птах»',d:'Встав потрібний префікс: з-, с-, зі-, пре-, при-, прі-.',t:'th-p',kind:'gap',items:[
+ ['_фотографувати','з с зі','с','Ф входить до «кафе ПТаХ».'],['_шити','з с зі','з','Ш не входить до «кафе ПТаХ».'],['_в’ялий','з с зі','зі','Зів’ялий: корінь починається збігом звуків [вй].'],['_мудрий','пре при прі','пре','Премудрий = дуже мудрий.'],['_рва','пре при прі','прі','Одне з трьох слів із прі-.'],['_морський','пре при прі','при','При морі → приморський.'],['_печений','з с зі','с','П входить до «кафе ПТаХ».'],['_чепити','з с зі','з','Ч не входить до «кафе ПТаХ».'],['_стол','пре при прі','пре','Престол — старослов’янське слово.'],['_солити','пре при прі','при','Присолити — трохи, неповна дія.'],['_м’яти','з с зі','зі','Зім’яти: корінь починається збігом звуків [мн’].'],['_зирливий','пре при прі','пре','Презирство, презирливий запам’ятовуємо.'],['_хилити','з с зі','с','Х входить до «кафе ПТаХ».'],['_цідити','з с зі','з','Ц не входить до «кафе ПТаХ».'],['_звисько','пре при прі','прі','Прізвисько, прізвище, прірва.']]},
+{id:'suf',n:'Суфіксна майстерня',d:'Добери суфікс до твірного слова: -ов-, -зьк-, -цтв-, -ччин- та інші.',t:'th-u',kind:'gap',items:[
+ ['плащ → плащ_ий','ов ев єв','ов','Плащови́й: наголос на закінченні.'],['груша → груш_ий','ов ев єв','ев','Груше́вий: шиплячий, наголос на основі.'],['мить → митт_ий','ов ев єв','єв','Миттє́вий: після подовженого м’якого т.'],['Прага → пра_ий','ськ цьк зьк','зьк','Празький: г + ськ = зьк.'],['козак → коза_о','ств цтв зтв','цтв','Козацтво: к + ств = цтв.'],['Донецьк → Доне_ина','щ чч ч','чч','Донецький → Донеччина.'],['куля → куль_ий','ов ев єв','ов','Кульови́й: наголос на закінченні.'],['Кагарлик → кагарли_ий','ськ цьк зьк','цьк','Кагарлицький: к + ськ = цьк.'],['убогий → убо_о','ств цтв зтв','зтв','Убозтво: г + ств = зтв.'],['Полтава → Полтав_ина','щ чч ч','щ','Полтавський → Полтавщина.'],['травень → травн_ий','ов ев єв','ев','Травне́вий: м’який н, наголос на основі.'],['чех → че_ий','ськ цьк зьк','ськ','Чеський: х + ськ = ськ.'],['товариш → товари_о','ств цтв зтв','ств','Товариство: ш + ств = ств.'],['Галич → Гали_ина','щ чч ч','ч','Галичина — виняток.'],['алюміній → алюміні_ий','ов ев єв','єв','Алюмінієвий: після й.'],['Запоріжжя → запорі_ий','ськ цьк зьк','зьк','Запорізький: ж + ськ = зьк.']]},
+{id:'fem',n:'Вона теж фахівчиня',d:'Обери нормативний фемінітив.',t:'th-f',kind:'opt',items:[
+ ['директор',['директорка::Норма: -к- поєднується з більшістю основ.','директорша::Розмовне слово, часто «дружина директора».','директориха::Суфікс -их- надає зневажливого відтінку.']],
+ ['філолог',['філологиня::Норма: основа на приголосний + -ин(я).','філологша::Розмовний суфікс -ш-.','філологичка::Такої нормативної форми немає.']],
+ ['продавець',['продавчиня::Норма: -ець + -ин(я), ц // ч.','продавщиця::Калька із суфіксом -щиц-.','продавиця::Від «продавець» нормативна форма — з -ин(я).']],
+ ['учасник',['учасниця::Норма: основа на -ник + -иц(я).','учасникша::Розмовний суфікс -ш-.','учасникиня::До основ на -ник додаємо -иц(я).']],
+ ['плавець',['плавчиня::Норма: -ець + -ин(я), ц // ч.','плавчиха::Суфікс -их- ненормативний у фемінітивах.','плавщиця::Такого суфікса в нормі немає.']],
+ ['майстер',['майстриня::Норма: приголосний + -ин(я).','майстерша::Розмовний суфікс -ш-.','майстериха::Суфікс -их- тут ненормативний.']],
+ ['лікар',['лікарка::Норма: суфікс -к-.','лікарша::Розмовне або «дружина лікаря».','лікариха::Розмовне, знижене.']],
+ ['учень',['учениця::Норма: основа на -ень + -иц(я).','ученка::Такої форми немає.','ученичиха::Такої форми немає.']],
+ ['поет',['поетеса::Норма: рідковживаний суфікс -ес-.','поетша::Розмовний суфікс -ш-.','поетиха::Суфікс -их- тут ненормативний.']],
+ ['кравець',['кравчиня::Норма: -ець + -ин(я), ц // ч.','кравчиха::Застаріле або розмовне, не для НМТ.','кравецька::Це прикметник: кравецька майстерня.']]]},
+{id:'city',n:'Хто живе в місті',d:'Впиши назву мешканця або мешканки.',t:'th-f',kind:'type',items:[
+ ['Київ','Вона','киянка','Киянин — киянка.'],['Львів','Він','львів’янин','Львів + -’янин.'],['Одеса','Він','одесит','Суфікс -ит. Жіноча форма: одеситка.'],['Вінниця','Він','вінничанин','Ц // ч + -анин.'],['Полтава','Вона','полтавка','Полтавець — полтавка.'],['Донецьк','Він','донеччанин','Донецьк → донеччанин з подвоєнням чч.'],['Харків','Вона','харків’янка','Харків’янин — харків’янка.'],['Луцьк','Він','лучанин','Луцьк → лучанин: цьк змінюється на ч.'],['Чернігів','Він','чернігівець','Не за зразком Львова: тут суфікс -ець.'],['Херсон','Вона','херсонка','Херсонець — херсонка.'],['Черкаси','Вона','черкащанка','Черкащанин — черкащанка.'],['Кривий Ріг','Він','криворіжець|криворіжанин','Г // ж + -ець, одне слово.'],['Чернівці','Вона','чернівчанка','Ц // ч: чернівчанин — чернівчанка.'],['Житомир','Він','житомирянин','Суфікс -янин.'],['Запоріжжя','Він','запоріжець','Запорожець — це козак або автомобіль, а мешканець міста — запоріжець.'],['Дніпро','Він','дніпрянин','Суфікс -янин.']]},
+{id:'edit',n:'Мовний детектив',d:'У реченні одне помилкове слово. Знайди його.',t:'th-p',kind:'edit',items:[
+ ['Досвідчена *продавщиця порадила мені зручні кросівки.','продавчиня','Фемінітив від «продавець» має суфікс -ин(я).'],['Ми гуляли *пражськими вулицями до пізнього вечора.','празькими','Г + ськ = зьк.'],['Бабуся *зпекла пиріг із вишнями.','спекла','Перед п пишемо с-: «кафе ПТаХ».'],['Дідусь розповів, звідки походить наше *призвище.','прізвище','Прі- у трьох словах: прізвище, прізвисько, прірва.'],['Цей *росклад діятиме до кінця семестру.','розклад','Префікса рос- не існує.'],['Сестра купила *грушовий сік і печиво.','грушевий','Після шиплячого, наголос на основі: -ев-.'],['Мій друг — корінний *харківчанин.','харків’янин','Харків → харків’янин.'],['Нова *директорша школи привітала випускників.','директорка','Суфікс -ш- розмовний.'],['Влітку ми подорожували *Черкаччиною на велосипедах.','Черкащиною','Черкаський → Черкащина.'],['У серпні ми спостерігали *зоропад за містом.','зорепад','Після м’якого приголосного пишемо е: зорепад.'],['На подвір’ї стояла *алюмінійова драбина.','алюмінієва','Після й пишемо -єв-.'],['Студентське *товаритство запросило гостей.','товариство','Ш + ств = ств: товариш → товариство.']]}
+];
+
+/* ===== ЛОГІКА ===== */
+{
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{const v=localStorage.getItem('slovotvir-'+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem('slovotvir-'+k,JSON.stringify(v))}catch{}}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,a,b,c)=>{const x=n%100,y=n%10;return n+' '+(x>10&&x<15?c:y===1?a:y>1&&y<5?b:c)};
+const Q=id=>BANK.find(q=>q.id===id);
+let seen=store.get('seen',{}),bestD=store.get('decks',{}),bestS=store.get('sim',null),D=null,S=store.get('run',null),tick=0;
+if(S&&S.list.some(i=>!Q(i)))S=null;
+
+/* морфемні позначки */
+const SG={п:'<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 5H98V20"/></svg>',к:'<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M3 20Q50-14 97 20"/></svg>',с:'<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M4 20L50 2L96 20"/></svg>',и:'<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M10 18H90"/></svg>',ф:'<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 20V5H98"/></svg>'};
+const parts=w=>w.split(' ').map(x=>x.split(':'));
+const pc=([t,k])=>k==='з'?`<span class="z ${t==='∅'?'nul':''}">${t}</span>`:`<span>${SG[k]}${t}</span>`;
+document.querySelectorAll('[data-w]').forEach(e=>e.innerHTML=parts(e.dataset.w).map(pc).join(''));
+
+/* головна */
+const HW=[['пере:п хід:к н:с ий:з','перехідний'],['пра:п ліс:к ∅:з','праліс'],['земл:к е:и мір:к ∅:з','землемір'],['без:п меж:к н:с ий:з','безмежний'],['під:п сніж:к ник:с ∅:з','підсніжник'],['смі:к я:с ти:с ся:ф','сміятися']];
+let hi=0;
+function hero(sel){const p=parts(HW[hi][0]);sel??=p.findIndex(x=>x[1]==='к');
+ $('hn').textContent=`${hi+1} / ${HW.length}`;
+ $('hw').innerHTML=p.map(([t,k],i)=>`<button data-i="${i}" class="${k==='з'?'z':''} ${t==='∅'?'nul':''} ${i===sel?'on':''}" aria-label="${MT[k]}: ${t==='∅'?'нульове':t}">${SG[k]||''}${t}</button>`).join('');
+ const [t,k]=p[sel];$('hx').innerHTML=`<b>${MT[k]} ${t==='∅'?'(нульове)':'«'+t+'»'}</b>${t==='∅'?'Слово змінюється, але в цій формі закінчення не звучить.':MH[k]}`}
+$('hw').onclick=e=>{const b=e.target.closest('button');if(b)hero(+b.dataset.i)};
+$('hb').onclick=()=>{hi=(hi+1)%HW.length;hero()};
+const nItems=DECKS.reduce((s,d)=>s+d.items.length,0);
+$('map').innerHTML=[['theory',document.querySelectorAll('.th').length,'Теорія','тем із таблицями та прикладами'],['hacks',document.querySelectorAll('#hk article').length,'Лайфхаки','прийоми для швидкої відповіді'],['train',nItems,'Вправи',`завдань у ${DECKS.length} тренуваннях`],['test',BANK.length,'Тести НМТ','завдань із розбором варіантів']].map(x=>`<a href="#${x[0]}"><b>${x[1]}</b><strong>${x[2]}</strong><span>${x[3]}</span></a>`).join('');
+const pct=t=>{const l=BANK.filter(q=>q.t===t);return Math.round(l.filter(q=>seen[q.id]===1).length/l.length*100)};
+const mist=()=>BANK.filter(q=>seen[q.id]===0);
+function start(){$('bars').innerHTML=Object.entries(TOPICS).map(([k,v])=>{const p=pct(k);return `<button data-topic="${k}" class="${p>=80?'g':''}"><span>${v[0]}</span><em>${p}%</em><u><i style="width:${p}%"></i></u></button>`}).join('')}
+function badge(){const n=mist().length;$('mc').hidden=!n;$('mc').textContent=n}
+
+/* теорія */
+const ths=[...document.querySelectorAll('.th')];
+$('toc').innerHTML=ths.map(a=>`<button data-th="${a.id}">${a.dataset.n}</button>`).join('');
+ths.forEach(a=>{const n=BANK.filter(q=>q.t===a.dataset.t).length;a.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn" data-topic="${a.dataset.t}">Перевірити себе: ${pl(n,'завдання','завдання','завдань')}</button></div>`)});
+$('exc').innerHTML='казахський|цюрихський|тюркський|баскський|бангкокський|малаккський|ацтекський|іракський|меккський|нью-йоркський|ла-маншський|герцогський|шахський|падишахський|кембриджський'.split('|').map(x=>`<span>${x}</span>`).join('');
+const thGo=id=>{location.hash!=='#theory'?(location.hash='theory',setTimeout(()=>$(id).scrollIntoView(),60)):$(id).scrollIntoView({behavior:'smooth'})};
+$('toc').onclick=e=>{const b=e.target.closest('button');if(b)thGo(b.dataset.th)};
+const mark=()=>{if($('theory').hidden)return;let c=ths[0];for(const a of ths)if(a.getBoundingClientRect().top<190)c=a;if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)c=ths.at(-1);
+ for(const b of $('toc').children){const on=b.dataset.th===c.id;if(on&&!b.classList.contains('on')&&$('toc').scrollWidth>$('toc').clientWidth)$('toc').scrollTo({left:b.offsetLeft-40,behavior:'smooth'});b.classList.toggle('on',on)}};
+addEventListener('scroll',mark,{passive:true});
+
+/* ===== вправи ===== */
+function trainMenu(){D=null;$('tr').innerHTML=`<h2>Вправи</h2><p class="lead">Короткі тренування на одну навичку. Пояснення з’являється одразу після відповіді.</p><div class="list">${DECKS.map(d=>{const b=bestD[d.id];return `<button data-deck="${d.id}"><b>${d.n}</b><em>${b!=null?`${b} / ${d.items.length}`:pl(d.items.length,'завдання','завдання','завдань')}</em><span>${d.d}</span></button>`}).join('')}</div>`}
+function deck(id){const d=DECKS.find(x=>x.id===id);D={d,l:shuf(d.items),i:0,ok:0,w:[]};if(d.kind==='opt')D.l=D.l.map(x=>[x[0],shuf(x[1]),x[1][0]]);step();$('train').scrollIntoView()}
+function shell(ask,body){const n=D.l.length;$('tr').innerHTML=`<button class="bk" data-tm>← Усі вправи</button><div class="hdr"><h2>${D.d.n}</h2><b>${D.i+1} / ${n}</b></div><div class="pb"><i style="width:${D.i/n*100}%"></i></div><div class="card"><p class="ask">${ask}</p>${body}<div id="fb" aria-live="polite"></div></div>`}
+const gapW=(s,f)=>s.replace('_',`<span class="gp">${f??'&nbsp;'}</span>`);
+const gapO=x=>x[0].startsWith('_')?x[1].split(' ').map(o=>[o,o+'-']):x[1].split(' ').map(o=>[o,/^(щ|чч|ч)$/.test(o)?o:'-'+o+'-']);
+function step(){const x=D.l[D.i],k=D.d.kind;D.done=false;
+ if(k==='parse'){D.p=parts(x[0]);D.k=0;D.miss=0;D.m=[];return parse()}
+ if(k==='pick')shell(D.d.ask,`<div class="show">${D.d.q(x)}</div><div class="pk">${D.d.opts.map((o,j)=>`<button data-a="${j}">${o}</button>`).join('')}</div>`);
+ if(k==='gap')shell(x[0].startsWith('_')?'Який префікс пропущено?':'Що треба вставити на місці пропуску?',`<div class="show"><span id="gw">${gapW(x[0])}</span></div><div class="pk">${gapO(x).map(o=>`<button data-a="${o[0]}">${o[1]}</button>`).join('')}</div>`);
+ if(k==='opt')shell('Обери нормативну назву жінки.',`<div class="show"><span>${x[0]} → …</span></div><div class="pk">${x[1].map((o,j)=>`<button data-a="${j}">${o.split('::')[0]}</button>`).join('')}</div>`);
+ if(k==='type'){shell('Впиши одне слово. Апостроф можна ставити будь-який.',`<div class="show"><span>${x[0]}. ${x[1]} — …</span></div><form class="ty" id="tf"><input id="ti" aria-label="Назва мешканця" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn">Перевірити</button></form>`);if(matchMedia('(hover:hover)').matches)$('ti').focus();$('tf').onsubmit=e=>{e.preventDefault();typed()}}
+ if(k==='edit')shell('Натисни на слово з помилкою.',`<div class="ed">${x[0].split(' ').map((w,j)=>`<button data-a="${j}">${w.replace('*','')}</button>`).join(' ')}</div>`);
+}
+function parse(){const p=D.p,all=D.k>=p.length;
+ shell(all?'Слово зібрано.':`Чим є виділена частина${p[D.k][0]==='∅'?' (порожнє місце після основи)':''}?`,`<div class="rx"><span class="w">${p.map((q,i)=>i<D.k?pc(q):i===D.k?`<span class="cur ${q[0]==='∅'?'qz':''}">${q[0]==='∅'?'&nbsp;':q[0]}</span>`:q[0]==='∅'?'<span class="qz">&nbsp;</span>':`<span class="off">${q[0]}</span>`).join('')}</span></div>${all?'':`<div class="pk" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${Object.entries(MT).map(([k,v])=>`<button data-a="${k}">${v}</button>`).join('')}</div>`}`);
+ if(all)fin(!D.miss,D.l[D.i][1],D.miss?'Зібрано з помилками':'Правильно',[...new Set(D.m)].join(' '))}
+const nm=()=>{const x=D.l[D.i],k=D.d.kind;return k==='parse'?D.p.map(q=>q[0]==='∅'?'':q[0]).join(''):k==='type'?`${x[0]}: ${x[1].toLowerCase()} — ${x[2].split('|')[0]}`:k==='gap'?x[0].replace('_',x[2]):k==='opt'?`${x[0]} — ${x[2].split('::')[0]}`:k==='edit'?x[1]:D.d.id==='roots'?`${x[0]} — ${x[1]}: ${D.d.opts[x[2]].toLowerCase()}`:`${x[0]}: ${WAY[x[1]].toLowerCase()}`};
+function fin(ok,e,head,extra=''){D.done=true;if(ok)D.ok++;else D.w.push([nm(),e]);const last=D.i+1>=D.l.length;
+ $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${head||(ok?'Правильно':'Неправильно')}</b><p>${e}</p>${extra?`<p>${extra}</p>`:''}</div><div class="row act"><button class="btn gh" data-gth="${D.d.t}">Правило</button><button class="btn" id="nx">${last?'Результат':'Далі'}</button></div>`;
+ $('nx').onclick=()=>{D.i++;last?done():step()};$('nx').focus({preventScroll:true});$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function typed(){if(D.done)return;const x=D.l[D.i],n=s=>s.trim().toLowerCase().replace(/[’'`ʼ"‘]/g,'’'),v=n($('ti').value);if(!v)return $('ti').focus();const ok=x[2].split('|').includes(v);$('ti').disabled=true;document.querySelector('#tf .btn').hidden=true;$('ti').classList.add(ok?'ok':'no');fin(ok,x[3],ok?'Правильно':`Правильно: ${x[2].split('|')[0]}`)}
+function pick(b){const x=D.l[D.i],k=D.d.kind,a=b.dataset.a,bs=[...document.querySelectorAll('#tr [data-a]')];
+ if(k==='parse'){const c=D.p[D.k][1];if(a===c){D.k++;parse()}else{D.miss++;const n=D.p[D.k][0];D.m.push(`${n==='∅'?'Порожнє місце':'«'+n+'»'} — ${MT[c].toLowerCase()}.`);b.disabled=true;b.classList.add('no');$('fb').innerHTML=`<div class="fb no"><b>Ні, це не ${MT[a].toLowerCase()}</b><p>${MH[a]} Спробуй ще раз.</p></div>`;$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}return}
+ let r,note=()=>'';
+ if(k==='pick'){r=D.d.id==='roots'?String(x[2]):String(D.d.ok.indexOf(x[1]));note=j=>D.d.oh[j]}
+ if(k==='gap'){r=x[2];note=j=>RULE[j];$('gw').innerHTML=gapW(x[0],r)}
+ if(k==='opt'){r=String(x[1].indexOf(x[2]));note=j=>x[1][j].split('::')[1]}
+ if(k==='edit')r=String(x[0].split(' ').findIndex(w=>w[0]==='*'));
+ const ok=a===r;bs.forEach(q=>{q.disabled=true;const j=q.dataset.a;if(j===r)q.classList.add('ok');else if(q===b)q.classList.add('no');if(k==='opt'||k==='gap')q.insertAdjacentHTML('beforeend',`<small>${note(j)}</small>`)});
+ if(k==='edit'){const w=bs[+r];w.innerHTML=`<s>${w.textContent}</s>${x[1]}`}
+ if(k==='edit')return fin(ok,x[2],ok?`Знайдено. Правильно: ${x[1]}`:`Помилка в іншому слові. Правильно: ${x[1]}`,ok?'':`Слово «${b.textContent.replace(/[.,]/g,'')}» написано правильно.`);
+ if(k==='opt')return fin(ok,x[2].split('::')[1],ok?'':`Нормативна форма: ${x[2].split('::')[0]}`);
+ fin(ok,D.d.id==='roots'?x[3]:k==='gap'?x[3]:x[2],'',ok||k==='gap'?'':note(+a))}
+function done(){const n=D.l.length;if(!(bestD[D.d.id]>=D.ok)){bestD[D.d.id]=D.ok;store.set('decks',bestD)}
+ $('tr').innerHTML=`<button class="bk" data-tm>← Усі вправи</button><div class="card"><div class="rs"><b>${D.ok}/${n}</b><div><h2>${D.ok===n?'Без жодної помилки':D.ok>=n*.7?'Майже все правильно':'Варто повторити правило'}</h2><p class="lead">${D.d.n}. ${D.w.length?'Нижче — слова, на яких ти спіткнулася або спіткнувся.':'Можна переходити до тестів.'}</p></div></div>
+ ${D.w.length?`<div class="er">${D.w.map(w=>`<div><b>${w[0]}</b><p>${w[1]}</p></div>`).join('')}</div>`:''}<div class="row act"><button class="btn gh" data-gth="${D.d.t}">Правило</button><button class="btn gh" data-deck="${D.d.id}">Ще раз</button><button class="btn" data-topic="${document.getElementById(D.d.t).dataset.t}">Тести з цієї теми</button></div></div>`;scrollTo(0,0)}
+$('tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tm!=null)trainMenu(),scrollTo(0,0);else if(b.dataset.a!=null&&!D.done)pick(b)};
+
+/* ===== тести ===== */
+const keep=()=>store.set('run',S);
+const pts=q=>q.m?q.l.length:1;
+const got=(q,a)=>q.m?q.l.filter((r,i)=>a&&a[i]===L.indexOf(r[1])).length:a===q.a?1:0;
+const full=(q,a)=>q.m?!!a&&q.l.every((_,i)=>a[i]!=null):a!=null;
+const log=(q,a)=>{seen[q.id]=got(q,a)===pts(q)?1:0;store.set('seen',seen);badge()};
+const mk=(mode,list,title)=>{S={mode,list:list.map(q=>q.id),title,i:0,a:{},d:{},end:mode==='sim'?Date.now()+15*60e3:0,fin:false};keep();location.hash==='#test'?test():location.hash='test';scrollTo(0,0)};
+const topic=k=>mk('t',shuf(BANK.filter(q=>q.t===k&&!q.m)).concat(BANK.filter(q=>q.t===k&&q.m)),TOPICS[k][0]);
+function sim(){const one=k=>shuf(BANK.filter(q=>q.t===k&&!q.m)),l=['b','r','r','z','s','f','f','p','p','u'],u=[];for(const k of l)u.push(one(k).find(q=>!u.includes(q)));mk('sim',u.concat(shuf(BANK.filter(q=>q.m)).slice(0,2)),'Міні-НМТ')}
+function test(){clearInterval(tick);if(!S)return testMenu();if(S.mode==='sim'&&!S.fin){if(Date.now()>=S.end)return finish();tick=setInterval(clock,1000)}S.fin?result():task()}
+function clock(){const t=Math.max(0,Math.ceil((S.end-Date.now())/1000)),e=$('tm');if(e){e.textContent=`${t/60|0}:${String(t%60).padStart(2,'0')}`;e.classList.toggle('hot',t<60)}if(!t)finish()}
+function testMenu(){clearInterval(tick);const run=S&&!S.fin;$('te').innerHTML=`<h2>Тести у форматі НМТ</h2><p class="lead">У тематичному тесті розбір з’являється після кожної відповіді, у міні-НМТ — наприкінці, як на справжньому іспиті.</p><div class="list">
+ ${run?`<button data-cont style="grid-column:1/-1;border-color:var(--p);background:#fff3cd"><b>Продовжити: ${S.title}</b><em>${Object.keys(S.a).length} / ${S.list.length}</em><span>Незавершений тест збережено на цьому пристрої.</span></button>`:''}
+ <button class="big" data-sim><b>Міні-НМТ</b><em>${bestS!=null?`найкраще ${bestS} / 18`:'15 хвилин'}</em><span>10 завдань на вибір однієї відповіді та 2 на логічні пари. Максимум 18 балів.</span></button>
+ ${Object.entries(TOPICS).map(([k,v])=>`<button data-topic="${k}"><b>${v[0]}</b><em>${pct(k)}%</em><span>${pl(BANK.filter(q=>q.t===k).length,'завдання','завдання','завдань')}</span></button>`).join('')}
+ <button data-mix><b>Усе впереміш</b><em></em><span>15 випадкових завдань із розбором після кожного</span></button></div>`}
+/* одне завдання: open — показати розбір */
+function qHTML(q,a,open,num){const box=(i,j)=>{const p=q.m?a&&a[i]===j:a===j,c=open?(q.m?L.indexOf(q.l[i][1])===j:q.a===j)?'ok':p?'no':'':'';return `<button class="bx ${c}" data-r="${i}" data-j="${j}" aria-pressed="${!!p}" aria-label="${q.m?`Рядок ${i+1}, `:''}відповідь ${L[j]}" ${open?'disabled':''}></button>`};
+ const head=`<div class="meta"><b>Завдання ${num}</b><span>${SRC[q.s]}</span><span>${pl(pts(q),'бал','бали','балів')}</span></div><p class="qq">${q.q}</p>`;
+ const n=q.m?q.v.length:q.o.length,th=`<tr>${q.m?'<th></th>':''}${[...L.slice(0,n)].map(x=>`<th>${x}</th>`).join('')}</tr>`;
+ const body=q.m?`<div class="mm"><div>${q.l.map((r,i)=>`<p><b>${i+1}</b><span>${r[0]}</span></p>`).join('')}</div><div>${q.v.map((v,j)=>`<p><b>${L[j]}</b><span>${v}</span></p>`).join('')}</div></div>`
+ :`<div class="op">${q.o.map((o,j)=>`<button data-r="0" data-j="${j}" class="${open?j===q.a?'ok':j===a?'no':'':a===j?'sel':''}" ${open?'disabled':''}><b>${L[j]}</b><span>${o[0]}</span>${open?`<small>${o[1]}</small>`:''}</button>`).join('')}</div>`;
+ const blank=`<div class="ans"><p>${open?'Бланк відповіді':'Познач відповідь:'}</p><table class="bl">${th}${q.m?q.l.map((_,i)=>`<tr><td class="rn">${i+1}</td>${q.v.map((_,j)=>`<td>${box(i,j)}</td>`).join('')}</tr>`).join(''):`<tr>${q.o.map((_,j)=>`<td>${box(0,j)}</td>`).join('')}</tr>`}</table></div>`;
+ let fb='';if(open){const g=got(q,a),ok=g===pts(q);fb=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Правильно':q.m?`Правильних пар: ${g} з ${q.l.length}`:a==null?`Без відповіді. Правильно: ${L[q.a]}`:`Неправильно. Відповідь: ${L[q.a]}`}</b>${q.m?q.l.map((r,i)=>`<p><b>${i+1} — ${r[1]}.</b> ${r[2]}</p>`).join('')+`<p>${q.d}</p>`:''}<p>${q.r}</p></div>`}
+ return head+body+blank+fb}
+function task(){const q=Q(S.list[S.i]),a=S.a[q.id],open=!!S.d[q.id],n=S.list.length,last=S.i===n-1,all=S.list.every(i=>S.mode==='sim'?full(Q(i),S.a[i]):S.d[i]);
+ $('te').innerHTML=`<button class="bk" data-tm>← Усі тести</button><div class="hdr"><h2>${S.title}</h2>${S.mode==='sim'?'<span class="tm" id="tm" role="timer"></span>':`<b>${S.i+1} / ${n}</b>`}</div>
+ <div class="strip" role="group" aria-label="Номери завдань">${S.list.map((id,i)=>{const z=Q(id),c=S.d[id]?got(z,S.a[id])===pts(z)?'ok':'no':full(z,S.a[id])?'an':'';return `<button data-go="${i}" class="${c}" aria-current="${i===S.i}" aria-label="Завдання ${i+1}">${i+1}</button>`}).join('')}</div>
+ <div class="card">${qHTML(q,a,open,S.i+1)}<div class="row act">${open?`<button class="btn gh" data-gth="${TOPICS[q.t][1]}">Правило</button>`:''}${S.mode==='sim'?`${last?'':'<button class="btn" data-next>Наступне</button>'}<button class="btn ${last?'':'gh'}" data-fin>Завершити тест</button>`:open?`<button class="btn" ${all?'data-fin':'data-next'}>${all?'Результат':'Далі'}</button>`:`<button class="btn" data-chk ${full(q,a)?'':'disabled'}>Відповісти</button>`}</div><p id="wn" role="status" style="text-align:right;margin-top:8px"></p></div>`;
+ if(S.mode==='sim')clock()}
+function mark1(b){const q=Q(S.list[S.i]),j=+b.dataset.j;if(q.m){const a=S.a[q.id]||(S.a[q.id]=q.l.map(()=>null)),r=+b.dataset.r;const w=a.indexOf(j);if(w>=0&&w!==r)a[w]=null;a[r]=a[r]===j?null:j}else S.a[q.id]=j;keep();const s=b.className.startsWith('bx');task();const f=s?`.bx[data-r="${b.dataset.r}"][data-j="${j}"]`:`.op [data-j="${j}"]`;document.querySelector('#te '+f)?.focus({preventScroll:true})}
+function check(){const q=Q(S.list[S.i]);S.d[q.id]=1;log(q,S.a[q.id]);keep();task();(document.querySelector('#te .fb')).scrollIntoView({block:'nearest',behavior:'smooth'});document.querySelector('#te [data-next],#te [data-fin]')?.focus({preventScroll:true})}
+function next(){const n=S.list.length;for(let k=1;k<=n;k++){const i=(S.i+k)%n;if(S.mode==='sim'?k===1:!S.d[S.list[i]]){S.i=i;break}}keep();task();scrollTo(0,0)}
+function finish(ask){if(ask&&S.mode==='sim'){const m=S.list.filter(i=>!full(Q(i),S.a[i])).length;if(m&&!S.sure){S.sure=1;$('wn').textContent=`Без відповіді: ${pl(m,'завдання','завдання','завдань')}. Натисни ще раз, щоб завершити.`;return}}
+ clearInterval(tick);if(S.mode==='sim'&&!S.fin){S.list.forEach(i=>log(Q(i),S.a[i]));const g=S.list.reduce((s,i)=>s+got(Q(i),S.a[i]),0);if(!(bestS>=g)){bestS=g;store.set('sim',g)}}S.fin=true;keep();if(!$('test').hidden){result();scrollTo(0,0)}}
+function result(){const l=S.list.map(Q),g=l.reduce((s,q)=>s+got(q,S.a[q.id]),0),m=l.reduce((s,q)=>s+pts(q),0),p=g/m,bad=l.filter(q=>got(q,S.a[q.id])<pts(q)),by={};l.forEach(q=>{(by[q.t]??=[0,0]);by[q.t][0]+=got(q,S.a[q.id]);by[q.t][1]+=pts(q)});const w=[...new Set(bad.map(q=>q.t))];
+ $('te').innerHTML=`<button class="bk" data-tm>← Усі тести</button><div class="card"><div class="rs"><b>${g}/${m}</b><div><h2>${p===1?'Максимальний результат':p>=.8?'Сильний результат':p>=.5?'База є, лишилися пастки':'Почни з теорії та вправ'}</h2><p class="lead">${S.title}. ${w.length?'Повтори: '+w.map(t=>`<a href="#theory" data-gth="${TOPICS[t][1]}">${TOPICS[t][0].toLowerCase()}</a>`).join(', ')+'.':'Усі відповіді правильні.'}</p></div></div>
+ ${Object.keys(by).length>1?`<div class="bt">${Object.entries(by).map(([t,v])=>`<div><b>${v[0]} / ${v[1]}</b>${TOPICS[t][0]}</div>`).join('')}</div>`:''}<div class="row act"><button class="btn" data-again>Пройти ще раз</button><a class="btn gh" href="#mistakes">До помилок</a></div></div>
+ <h2 style="margin-top:44px">Розбір усіх завдань</h2>${l.map((q,i)=>`<div class="rv">${qHTML(q,S.a[q.id],true,i+1)}</div>`).join('')}`}
+$('te').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tm!=null){testMenu();scrollTo(0,0)}else if(d.cont!=null){test();scrollTo(0,0)}
+ else if(d.mix!=null)mk('t',shuf(BANK).slice(0,15),'Усе впереміш');
+ else if(d.go){S.i=+d.go;keep();task()}else if(d.next!=null)next();else if(d.chk!=null)check();else if(d.fin!=null)finish(1);
+ else if(d.again!=null){S.mode==='sim'?sim():mk('t',shuf(S.list.map(Q)),S.title)}
+ else if(d.j&&S&&!S.fin)mark1(b)};
+
+/* помилки */
+function mistakes(){const l=mist();$('mi').innerHTML=`<h2>Робота над помилками</h2>${l.length?`<p class="lead">Сюди потрапляють тестові завдання, розв’язані неправильно. Щойно відповіси правильно, завдання зникне зі списку.</p><div class="row" style="margin-top:20px"><button class="btn" id="mgo">Розв’язати: ${pl(l.length,'завдання','завдання','завдань')}</button></div><div class="er">${l.map(q=>`<div style="background:var(--lav)"><span style="color:var(--mute)">${TOPICS[q.t][0]}</span><p>${q.q}</p></div>`).join('')}</div>`:'<p class="lead">Поки що порожньо. Тут з’являться тестові завдання, у яких ти помилишся.</p><div class="row" style="margin-top:20px"><a class="btn" href="#test">Перейти до тестів</a></div>'}`;const b=$('mgo');if(b)b.onclick=()=>mk('t',shuf(l),'Робота над помилками')}
+
+/* навігація */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-topic],[data-sim],[data-gth],[data-deck]');if(!b)return;const d=b.dataset;if(d.topic)topic(d.topic);else if(d.sim!=null)sim();else if(d.gth){e.preventDefault();thGo(d.gth)}else deck(d.deck)});
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input'))return;const j='12345'.indexOf(e.key);if(j<0)return;const s=!$('test').hidden?'#te .op [data-j]':!$('train').hidden?'#tr [data-a]':'';const b=s&&document.querySelectorAll(s)[j];if(b&&!b.disabled)b.click()});
+const V=['start','theory','hacks','train','test','mistakes'];
+function route(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'start';V.forEach(x=>$(x).hidden=x!==v);clearInterval(tick);
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ ({start,theory:mark,hacks(){},train:()=>D||trainMenu(),test,mistakes})[v]();badge();scrollTo(0,0)}
+addEventListener('hashchange',route);hero();route();
+}
+
+</script>
+</body>
+</html>
